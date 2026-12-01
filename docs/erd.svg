@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1080" viewBox="0 0 1440 1080">
+  <title>Messaging Database System — Entity-Relationship Diagram</title>
+  <desc>Five entities: users, servers, server memberships, channels, and messages. Primary keys, foreign keys, uniqueness constraints, and relationship cardinalities are shown. All columns are required.</desc>
+  <defs>
+    <style>
+      text { font-family: 'DejaVu Sans', sans-serif; fill: #172b4d; }
+      .title { font-size: 29px; font-weight: bold; }
+      .subtitle { font-size: 17px; fill: #526174; }
+      .entity { fill: white; stroke: #344761; stroke-width: 2; }
+      .head { fill: #203e60; }
+      .name { font-size: 20px; font-weight: bold; fill: white; }
+      .field { font-family: 'DejaVu Sans Mono', monospace; font-size: 17px; }
+      .rule { font-size: 15px; fill: #526174; }
+      .link { fill: none; stroke: #526174; stroke-width: 2; }
+      .label { font-size: 17px; fill: #344761; }
+      .count { font-size: 17px; font-weight: bold; fill: #172b4d; }
+    </style>
+  </defs>
+  <rect width="1440" height="1080" fill="#f7f9fc"/>
+  <text x="60" y="52" class="title">Messaging Database System</text>
+  <text x="60" y="83" class="subtitle">Entity-Relationship Diagram · Five-table normalized baseline</text>
+
+  <!-- Relationships: endpoint labels specify minimum and maximum cardinality. -->
+  <path class="link" d="M 400 175 H 1040"/>
+  <text x="418" y="165" class="count">1</text>
+  <text x="983" y="165" class="count">0..*</text>
+  <text x="696" y="161" class="label">owns</text>
+
+  <path class="link" d="M 400 300 H 480 V 475 H 550"/>
+  <text x="417" y="289" class="count">1</text>
+  <text x="496" y="464" class="count">0..*</text>
+  <text x="488" y="386" class="label">joins</text>
+
+  <path class="link" d="M 1040 300 H 970 V 475 H 890"/>
+  <text x="1012" y="289" class="count">1</text>
+  <text x="902" y="464" class="count">1..*</text>
+  <text x="828" y="386" class="label">has memberships</text>
+
+  <path class="link" d="M 60 300 H 25 V 810 H 60"/>
+  <text x="35" y="289" class="count">1</text>
+  <text x="5" y="837" class="count">0..*</text>
+  <text x="47" y="550" class="label">authors</text>
+
+  <path class="link" d="M 1210 365 V 730"/>
+  <text x="1223" y="392" class="count">1</text>
+  <text x="1223" y="715" class="count">0..*</text>
+  <text x="1223" y="550" class="label">contains</text>
+
+  <path class="link" d="M 400 825 H 1040"/>
+  <text x="413" y="813" class="count">0..*</text>
+  <text x="1013" y="813" class="count">1</text>
+  <text x="682" y="810" class="label">contains</text>
+
+  <!-- USERS -->
+  <rect x="60" y="140" width="340" height="225" rx="6" class="entity"/>
+  <path d="M 66 140 H 394 Q 400 140 400 146 V 186 H 60 V 146 Q 60 140 66 140" class="head"/>
+  <text x="80" y="170" class="name">USERS</text>
+  <text x="80" y="218" class="field">PK  user_id</text>
+  <text x="80" y="249" class="field">UQ  username</text>
+  <text x="80" y="280" class="field">    display_name</text>
+  <text x="80" y="311" class="field">    created_at</text>
+
+  <!-- SERVERS -->
+  <rect x="1040" y="140" width="340" height="225" rx="6" class="entity"/>
+  <path d="M 1046 140 H 1374 Q 1380 140 1380 146 V 186 H 1040 V 146 Q 1040 140 1046 140" class="head"/>
+  <text x="1060" y="170" class="name">SERVERS</text>
+  <text x="1060" y="218" class="field">PK  server_id</text>
+  <text x="1060" y="249" class="field">    server_name</text>
+  <text x="1060" y="280" class="field">FK  owner_user_id</text>
+  <text x="1060" y="311" class="field">    created_at</text>
+
+  <!-- SERVER_MEMBERSHIPS -->
+  <rect x="550" y="420" width="340" height="200" rx="6" class="entity"/>
+  <path d="M 556 420 H 884 Q 890 420 890 426 V 466 H 550 V 426 Q 550 420 556 420" class="head"/>
+  <text x="570" y="450" class="name">SERVER_MEMBERSHIPS</text>
+  <text x="570" y="498" class="field">PK,FK  server_id</text>
+  <text x="570" y="529" class="field">PK,FK  user_id</text>
+  <text x="570" y="560" class="field">       joined_at</text>
+  <text x="570" y="596" class="rule">Composite PK: (server_id, user_id)</text>
+
+  <!-- CHANNELS -->
+  <rect x="1040" y="730" width="340" height="225" rx="6" class="entity"/>
+  <path d="M 1046 730 H 1374 Q 1380 730 1380 736 V 776 H 1040 V 736 Q 1040 730 1046 730" class="head"/>
+  <text x="1060" y="760" class="name">CHANNELS</text>
+  <text x="1060" y="808" class="field">PK  channel_id</text>
+  <text x="1060" y="839" class="field">FK  server_id</text>
+  <text x="1060" y="870" class="field">    channel_name</text>
+  <text x="1060" y="901" class="field">    created_at</text>
+  <text x="1060" y="936" class="rule">UQ: (server_id, channel_name)</text>
+
+  <!-- MESSAGES -->
+  <rect x="60" y="730" width="340" height="250" rx="6" class="entity"/>
+  <path d="M 66 730 H 394 Q 400 730 400 736 V 776 H 60 V 736 Q 60 730 66 730" class="head"/>
+  <text x="80" y="760" class="name">MESSAGES</text>
+  <text x="80" y="808" class="field">PK  message_id</text>
+  <text x="80" y="839" class="field">FK  channel_id</text>
+  <text x="80" y="870" class="field">FK  author_user_id</text>
+  <text x="80" y="901" class="field">    message_body</text>
+  <text x="80" y="932" class="field">    created_at</text>
+
+  <text x="60" y="1020" class="subtitle">PK = primary key · FK = foreign key · UQ = unique · All attributes are NOT NULL.</text>
+  <text x="60" y="1050" class="subtitle">1 = exactly one · 0..* = zero or more · 1..* = one or more · Owner and author membership require additional enforcement.</text>
+</svg>
