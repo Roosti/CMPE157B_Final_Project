@@ -1,0 +1,2025 @@
+{
+  "run": {
+    "cache_conditions": "repeated reads after per-workload warmup; OS cache not flushed; not cold-cache",
+    "client_cpus": 12,
+    "clone_strategy": "FILE_COPY; cloning/checkpoints/index construction outside timed workloads",
+    "format_version": 1,
+    "go_version": "go1.25.14",
+    "goarch": "amd64",
+    "goos": "linux",
+    "latency_scope": "one Go client connection through fully consumed PostgreSQL results; not HTTP latency",
+    "options": {
+      "run": "indexing_v1",
+      "rounds": 3,
+      "read_trials": 100,
+      "read_warmup_per_workload": 10,
+      "write_trials": 1000,
+      "write_warmup": 100
+    },
+    "percentile_method": "nearest rank: sorted[ceil(p*n)-1]",
+    "query_mode": "pgx.QueryExecModeExec (unnamed extended protocol, text results)",
+    "sources": [
+      "messaging_bench_100k",
+      "messaging_bench_1m"
+    ],
+    "started_at": "2026-12-02T07:23:12.95802139Z",
+    "type": "run"
+  },
+  "datasets": {
+    "messaging_bench_100k": {
+      "database": "messaging_bench_100k",
+      "messages": 100000,
+      "postgresql_version": "PostgreSQL 15.19 (Debian 15.19-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+      "postgresql_settings": {
+        "autovacuum": "on",
+        "checkpoint_timeout": "5min",
+        "effective_cache_size": "4GB",
+        "fsync": "on",
+        "full_page_writes": "on",
+        "maintenance_work_mem": "64MB",
+        "max_connections": "100",
+        "max_parallel_maintenance_workers": "2",
+        "max_parallel_workers_per_gather": "2",
+        "max_wal_size": "1GB",
+        "random_page_cost": "4",
+        "shared_buffers": "128MB",
+        "synchronous_commit": "on",
+        "work_mem": "4MB"
+      },
+      "read_workloads": [
+        {
+          "name": "recent_hot",
+          "channel_id": 1,
+          "channel_messages": 27826,
+          "sql": "SELECT message_id, channel_id, author_user_id, message_body, created_at FROM messages WHERE channel_id=$1 ORDER BY created_at DESC, message_id DESC LIMIT $2",
+          "args": [
+            1,
+            50
+          ],
+          "expected_ids": [
+            100000,
+            99989,
+            99988,
+            99983,
+            99981,
+            99980,
+            99979,
+            99975,
+            99972,
+            99971,
+            99961,
+            99953,
+            99951,
+            99946,
+            99943,
+            99942,
+            99941,
+            99938,
+            99937,
+            99934,
+            99929,
+            99917,
+            99912,
+            99904,
+            99902,
+            99901,
+            99896,
+            99895,
+            99894,
+            99879,
+            99872,
+            99871,
+            99868,
+            99867,
+            99860,
+            99858,
+            99857,
+            99856,
+            99852,
+            99851,
+            99850,
+            99844,
+            99842,
+            99841,
+            99839,
+            99838,
+            99836,
+            99835,
+            99830,
+            99825
+          ]
+        },
+        {
+          "name": "range_hot",
+          "channel_id": 1,
+          "channel_messages": 27826,
+          "sql": "SELECT message_id, channel_id, author_user_id, message_body, created_at FROM messages WHERE channel_id=$1 AND created_at >= $2 AND created_at < $3 ORDER BY created_at DESC, message_id DESC LIMIT $4",
+          "args": [
+            1,
+            "2026-11-01T02:04:59.25Z",
+            "2026-11-01T02:46:39.000001Z",
+            50
+          ],
+          "expected_ids": [
+            100000,
+            99989,
+            99988,
+            99983,
+            99981,
+            99980,
+            99979,
+            99975,
+            99972,
+            99971,
+            99961,
+            99953,
+            99951,
+            99946,
+            99943,
+            99942,
+            99941,
+            99938,
+            99937,
+            99934,
+            99929,
+            99917,
+            99912,
+            99904,
+            99902,
+            99901,
+            99896,
+            99895,
+            99894,
+            99879,
+            99872,
+            99871,
+            99868,
+            99867,
+            99860,
+            99858,
+            99857,
+            99856,
+            99852,
+            99851,
+            99850,
+            99844,
+            99842,
+            99841,
+            99839,
+            99838,
+            99836,
+            99835,
+            99830,
+            99825
+          ]
+        },
+        {
+          "name": "recent_median",
+          "channel_id": 51,
+          "channel_messages": 249,
+          "sql": "SELECT message_id, channel_id, author_user_id, message_body, created_at FROM messages WHERE channel_id=$1 ORDER BY created_at DESC, message_id DESC LIMIT $2",
+          "args": [
+            51,
+            50
+          ],
+          "expected_ids": [
+            99859,
+            99661,
+            99314,
+            99203,
+            98747,
+            98308,
+            97446,
+            97147,
+            96471,
+            96271,
+            96163,
+            96085,
+            95182,
+            94511,
+            93900,
+            93833,
+            93381,
+            93186,
+            92896,
+            92847,
+            92805,
+            92645,
+            92040,
+            91474,
+            91297,
+            91075,
+            90596,
+            90425,
+            89967,
+            89784,
+            89353,
+            88916,
+            88582,
+            88159,
+            88075,
+            87941,
+            87379,
+            87353,
+            87056,
+            86881,
+            85720,
+            85084,
+            85074,
+            85059,
+            85026,
+            84415,
+            84059,
+            83820,
+            82294,
+            81753
+          ]
+        },
+        {
+          "name": "range_median",
+          "channel_id": 51,
+          "channel_messages": 249,
+          "sql": "SELECT message_id, channel_id, author_user_id, message_body, created_at FROM messages WHERE channel_id=$1 AND created_at >= $2 AND created_at < $3 ORDER BY created_at DESC, message_id DESC LIMIT $4",
+          "args": [
+            51,
+            "2026-11-01T02:04:59.25Z",
+            "2026-11-01T02:46:39.000001Z",
+            50
+          ],
+          "expected_ids": [
+            99859,
+            99661,
+            99314,
+            99203,
+            98747,
+            98308,
+            97446,
+            97147,
+            96471,
+            96271,
+            96163,
+            96085,
+            95182,
+            94511,
+            93900,
+            93833,
+            93381,
+            93186,
+            92896,
+            92847,
+            92805,
+            92645,
+            92040,
+            91474,
+            91297,
+            91075,
+            90596,
+            90425,
+            89967,
+            89784,
+            89353,
+            88916,
+            88582,
+            88159,
+            88075,
+            87941,
+            87379,
+            87353,
+            87056,
+            86881,
+            85720,
+            85084,
+            85074,
+            85059,
+            85026,
+            84415,
+            84059,
+            83820,
+            82294,
+            81753
+          ]
+        },
+        {
+          "name": "recent_quiet",
+          "channel_id": 95,
+          "channel_messages": 100,
+          "sql": "SELECT message_id, channel_id, author_user_id, message_body, created_at FROM messages WHERE channel_id=$1 ORDER BY created_at DESC, message_id DESC LIMIT $2",
+          "args": [
+            95,
+            50
+          ],
+          "expected_ids": [
+            98241,
+            97638,
+            96191,
+            95059,
+            93785,
+            93636,
+            92889,
+            92822,
+            92335,
+            91014,
+            90789,
+            90646,
+            88919,
+            88222,
+            87256,
+            84889,
+            83280,
+            83117,
+            82006,
+            76987,
+            76868,
+            75456,
+            74986,
+            74353,
+            73260,
+            66918,
+            65575,
+            65451,
+            62397,
+            60730,
+            60472,
+            60361,
+            59914,
+            59195,
+            58182,
+            55829,
+            54533,
+            54439,
+            54320,
+            53342,
+            53301,
+            51749,
+            51009,
+            49713,
+            49046,
+            48716,
+            48246,
+            47973,
+            45933,
+            45597
+          ]
+        },
+        {
+          "name": "range_quiet",
+          "channel_id": 95,
+          "channel_messages": 100,
+          "sql": "SELECT message_id, channel_id, author_user_id, message_body, created_at FROM messages WHERE channel_id=$1 AND created_at >= $2 AND created_at < $3 ORDER BY created_at DESC, message_id DESC LIMIT $4",
+          "args": [
+            95,
+            "2026-11-01T02:04:59.25Z",
+            "2026-11-01T02:46:39.000001Z",
+            50
+          ],
+          "expected_ids": [
+            98241,
+            97638,
+            96191,
+            95059,
+            93785,
+            93636,
+            92889,
+            92822,
+            92335,
+            91014,
+            90789,
+            90646,
+            88919,
+            88222,
+            87256,
+            84889,
+            83280,
+            83117,
+            82006,
+            76987,
+            76868,
+            75456
+          ]
+        }
+      ],
+      "last_original_timestamp": "2026-11-01T02:46:39Z"
+    },
+    "messaging_bench_1m": {
+      "database": "messaging_bench_1m",
+      "messages": 1000000,
+      "postgresql_version": "PostgreSQL 15.19 (Debian 15.19-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+      "postgresql_settings": {
+        "autovacuum": "on",
+        "checkpoint_timeout": "5min",
+        "effective_cache_size": "4GB",
+        "fsync": "on",
+        "full_page_writes": "on",
+        "maintenance_work_mem": "64MB",
+        "max_connections": "100",
+        "max_parallel_maintenance_workers": "2",
+        "max_parallel_workers_per_gather": "2",
+        "max_wal_size": "1GB",
+        "random_page_cost": "4",
+        "shared_buffers": "128MB",
+        "synchronous_commit": "on",
+        "work_mem": "4MB"
+      },
+      "read_workloads": [
+        {
+          "name": "recent_hot",
+          "channel_id": 1,
+          "channel_messages": 277877,
+          "sql": "SELECT message_id, channel_id, author_user_id, message_body, created_at FROM messages WHERE channel_id=$1 ORDER BY created_at DESC, message_id DESC LIMIT $2",
+          "args": [
+            1,
+            50
+          ],
+          "expected_ids": [
+            999993,
+            999988,
+            999985,
+            999982,
+            999981,
+            999979,
+            999978,
+            999973,
+            999956,
+            999952,
+            999951,
+            999948,
+            999930,
+            999929,
+            999927,
+            999926,
+            999922,
+            999921,
+            999920,
+            999916,
+            999910,
+            999909,
+            999905,
+            999904,
+            999899,
+            999895,
+            999892,
+            999887,
+            999876,
+            999875,
+            999873,
+            999868,
+            999862,
+            999855,
+            999854,
+            999850,
+            999844,
+            999840,
+            999839,
+            999831,
+            999829,
+            999825,
+            999824,
+            999823,
+            999815,
+            999803,
+            999799,
+            999795,
+            999793,
+            999791
+          ]
+        },
+        {
+          "name": "range_hot",
+          "channel_id": 1,
+          "channel_messages": 277877,
+          "sql": "SELECT message_id, channel_id, author_user_id, message_body, created_at FROM messages WHERE channel_id=$1 AND created_at >= $2 AND created_at < $3 ORDER BY created_at DESC, message_id DESC LIMIT $4",
+          "args": [
+            1,
+            "2026-11-01T20:49:59.25Z",
+            "2026-11-02T03:46:39.000001Z",
+            50
+          ],
+          "expected_ids": [
+            999993,
+            999988,
+            999985,
+            999982,
+            999981,
+            999979,
+            999978,
+            999973,
+            999956,
+            999952,
+            999951,
+            999948,
+            999930,
+            999929,
+            999927,
+            999926,
+            999922,
+            999921,
+            999920,
+            999916,
+            999910,
+            999909,
+            999905,
+            999904,
+            999899,
+            999895,
+            999892,
+            999887,
+            999876,
+            999875,
+            999873,
+            999868,
+            999862,
+            999855,
+            999854,
+            999850,
+            999844,
+            999840,
+            999839,
+            999831,
+            999829,
+            999825,
+            999824,
+            999823,
+            999815,
+            999803,
+            999799,
+            999795,
+            999793,
+            999791
+          ]
+        },
+        {
+          "name": "recent_median",
+          "channel_id": 51,
+          "channel_messages": 2509,
+          "sql": "SELECT message_id, channel_id, author_user_id, message_body, created_at FROM messages WHERE channel_id=$1 ORDER BY created_at DESC, message_id DESC LIMIT $2",
+          "args": [
+            51,
+            50
+          ],
+          "expected_ids": [
+            999453,
+            999344,
+            999313,
+            998864,
+            998612,
+            998068,
+            997951,
+            997347,
+            997302,
+            997110,
+            996614,
+            996566,
+            996074,
+            995653,
+            994623,
+            994400,
+            994348,
+            993988,
+            993626,
+            992307,
+            991992,
+            991868,
+            991428,
+            988795,
+            988750,
+            988579,
+            988322,
+            988135,
+            988085,
+            987877,
+            987685,
+            987529,
+            987408,
+            987180,
+            986825,
+            986179,
+            984788,
+            984366,
+            983345,
+            983294,
+            982941,
+            982691,
+            982667,
+            982388,
+            982291,
+            982198,
+            981289,
+            980482,
+            980331,
+            980257
+          ]
+        },
+        {
+          "name": "range_median",
+          "channel_id": 51,
+          "channel_messages": 2509,
+          "sql": "SELECT message_id, channel_id, author_user_id, message_body, created_at FROM messages WHERE channel_id=$1 AND created_at >= $2 AND created_at < $3 ORDER BY created_at DESC, message_id DESC LIMIT $4",
+          "args": [
+            51,
+            "2026-11-01T20:49:59.25Z",
+            "2026-11-02T03:46:39.000001Z",
+            50
+          ],
+          "expected_ids": [
+            999453,
+            999344,
+            999313,
+            998864,
+            998612,
+            998068,
+            997951,
+            997347,
+            997302,
+            997110,
+            996614,
+            996566,
+            996074,
+            995653,
+            994623,
+            994400,
+            994348,
+            993988,
+            993626,
+            992307,
+            991992,
+            991868,
+            991428,
+            988795,
+            988750,
+            988579,
+            988322,
+            988135,
+            988085,
+            987877,
+            987685,
+            987529,
+            987408,
+            987180,
+            986825,
+            986179,
+            984788,
+            984366,
+            983345,
+            983294,
+            982941,
+            982691,
+            982667,
+            982388,
+            982291,
+            982198,
+            981289,
+            980482,
+            980331,
+            980257
+          ]
+        },
+        {
+          "name": "recent_quiet",
+          "channel_id": 99,
+          "channel_messages": 1045,
+          "sql": "SELECT message_id, channel_id, author_user_id, message_body, created_at FROM messages WHERE channel_id=$1 ORDER BY created_at DESC, message_id DESC LIMIT $2",
+          "args": [
+            99,
+            50
+          ],
+          "expected_ids": [
+            998719,
+            997982,
+            996027,
+            994866,
+            994401,
+            993639,
+            991153,
+            991003,
+            990139,
+            988883,
+            987959,
+            984189,
+            983649,
+            982732,
+            976969,
+            976357,
+            975561,
+            972419,
+            971368,
+            969261,
+            968962,
+            967137,
+            966663,
+            965148,
+            964518,
+            958824,
+            958476,
+            956533,
+            952331,
+            952154,
+            951561,
+            950453,
+            949650,
+            949526,
+            949421,
+            948983,
+            947322,
+            946556,
+            945406,
+            945094,
+            944725,
+            941200,
+            940829,
+            940297,
+            939672,
+            938884,
+            938742,
+            938061,
+            936943,
+            936792
+          ]
+        },
+        {
+          "name": "range_quiet",
+          "channel_id": 99,
+          "channel_messages": 1045,
+          "sql": "SELECT message_id, channel_id, author_user_id, message_body, created_at FROM messages WHERE channel_id=$1 AND created_at >= $2 AND created_at < $3 ORDER BY created_at DESC, message_id DESC LIMIT $4",
+          "args": [
+            99,
+            "2026-11-01T20:49:59.25Z",
+            "2026-11-02T03:46:39.000001Z",
+            50
+          ],
+          "expected_ids": [
+            998719,
+            997982,
+            996027,
+            994866,
+            994401,
+            993639,
+            991153,
+            991003,
+            990139,
+            988883,
+            987959,
+            984189,
+            983649,
+            982732,
+            976969,
+            976357,
+            975561,
+            972419,
+            971368,
+            969261,
+            968962,
+            967137,
+            966663,
+            965148,
+            964518,
+            958824,
+            958476,
+            956533,
+            952331,
+            952154,
+            951561,
+            950453,
+            949650,
+            949526,
+            949421,
+            948983,
+            947322,
+            946556,
+            945406,
+            945094,
+            944725,
+            941200,
+            940829,
+            940297,
+            939672,
+            938884,
+            938742,
+            938061,
+            936943,
+            936792
+          ]
+        }
+      ],
+      "last_original_timestamp": "2026-11-02T03:46:39Z"
+    }
+  },
+  "matplotlib_version": "3.11.2",
+  "groups": [
+    {
+      "dataset": "messaging_bench_100k",
+      "messages": 100000,
+      "configuration": "baseline",
+      "reads": {
+        "recent_hot": {
+          "count": 300,
+          "mean_ms": 13.685297733333334,
+          "p50_ms": 13.5036,
+          "p95_ms": 15.823173,
+          "round_means_ms": [
+            13.02490577,
+            13.499497130000004,
+            14.5314903
+          ],
+          "round_p95_ms": [
+            15.389475,
+            15.374707,
+            16.394834
+          ],
+          "explain_execution_ms": [
+            13.305,
+            14.691,
+            16.1
+          ],
+          "plan_nodes": [
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "range_hot": {
+          "count": 300,
+          "mean_ms": 9.977305656666667,
+          "p50_ms": 9.744322,
+          "p95_ms": 11.94914,
+          "round_means_ms": [
+            9.598640790000001,
+            10.43979926,
+            9.893476920000001
+          ],
+          "round_p95_ms": [
+            11.94914,
+            11.9416,
+            11.757569
+          ],
+          "explain_execution_ms": [
+            9.841,
+            9.772,
+            8.535
+          ],
+          "plan_nodes": [
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "recent_median": {
+          "count": 300,
+          "mean_ms": 6.8037055466666665,
+          "p50_ms": 6.679506,
+          "p95_ms": 8.344998,
+          "round_means_ms": [
+            6.49204107,
+            7.042460010000003,
+            6.876615559999997
+          ],
+          "round_p95_ms": [
+            8.162828,
+            8.583814,
+            8.225411
+          ],
+          "explain_execution_ms": [
+            5.759,
+            6.616,
+            6.07
+          ],
+          "plan_nodes": [
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "range_median": {
+          "count": 300,
+          "mean_ms": 8.090569893333333,
+          "p50_ms": 7.929062,
+          "p95_ms": 9.496345,
+          "round_means_ms": [
+            8.02843975,
+            7.926326959999996,
+            8.316942969999996
+          ],
+          "round_p95_ms": [
+            9.45515,
+            9.327971,
+            9.881955
+          ],
+          "explain_execution_ms": [
+            7.649,
+            8.667,
+            6.958
+          ],
+          "plan_nodes": [
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "recent_quiet": {
+          "count": 300,
+          "mean_ms": 6.74550866,
+          "p50_ms": 6.616438,
+          "p95_ms": 8.524973,
+          "round_means_ms": [
+            6.4891409399999995,
+            6.5449187800000015,
+            7.202466259999999
+          ],
+          "round_p95_ms": [
+            7.930682,
+            7.600267,
+            8.690903
+          ],
+          "explain_execution_ms": [
+            5.465,
+            5.946,
+            6.551
+          ],
+          "plan_nodes": [
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "range_quiet": {
+          "count": 300,
+          "mean_ms": 8.535008766666667,
+          "p50_ms": 8.465282,
+          "p95_ms": 10.153743,
+          "round_means_ms": [
+            8.639020450000002,
+            8.427307729999999,
+            8.538698120000003
+          ],
+          "round_p95_ms": [
+            10.123424,
+            10.153743,
+            10.05906
+          ],
+          "explain_execution_ms": [
+            7.568,
+            9.026,
+            9.274
+          ],
+          "plan_nodes": [
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "returned_rows": 22
+        }
+      },
+      "writes": {
+        "count": 3000,
+        "mean_ms": 0.560747986,
+        "p50_ms": 0.465711,
+        "p95_ms": 0.924297,
+        "round_means_ms": [
+          0.5680847329999993,
+          0.5689539490000002,
+          0.5452052759999995
+        ],
+        "round_p95_ms": [
+          0.954664,
+          0.902967,
+          0.876017
+        ],
+        "round_committed_tps": [
+          1758.7679847151242,
+          1755.8290900826253,
+          1832.4759837896534
+        ],
+        "committed_tps": 1781.6619729742106
+      },
+      "index_bytes_by_round": [
+        0,
+        0,
+        0
+      ],
+      "index_build_ms_by_round": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "dataset": "messaging_bench_100k",
+      "messages": 100000,
+      "configuration": "channel",
+      "reads": {
+        "recent_hot": {
+          "count": 300,
+          "mean_ms": 11.335134783333334,
+          "p50_ms": 11.024662,
+          "p95_ms": 13.558339,
+          "round_means_ms": [
+            11.295421840000007,
+            11.3782475,
+            11.331735009999996
+          ],
+          "round_p95_ms": [
+            13.419403,
+            13.799586,
+            13.264242
+          ],
+          "explain_execution_ms": [
+            12.956,
+            11.738,
+            12.074
+          ],
+          "plan_nodes": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan [experiment_channel_idx]",
+            "Limit",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "range_hot": {
+          "count": 300,
+          "mean_ms": 8.891750843333334,
+          "p50_ms": 8.238074,
+          "p95_ms": 11.602335,
+          "round_means_ms": [
+            8.874696750000002,
+            8.942704219999998,
+            8.857851560000002
+          ],
+          "round_p95_ms": [
+            11.468928,
+            11.602335,
+            11.212293
+          ],
+          "explain_execution_ms": [
+            7.968,
+            9.758,
+            8.752
+          ],
+          "plan_nodes": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan [experiment_channel_idx]",
+            "Limit",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "recent_median": {
+          "count": 300,
+          "mean_ms": 0.39365827666666664,
+          "p50_ms": 0.361573,
+          "p95_ms": 0.677861,
+          "round_means_ms": [
+            0.33446536000000004,
+            0.40123746,
+            0.4452720099999999
+          ],
+          "round_p95_ms": [
+            0.374066,
+            0.541313,
+            0.858634
+          ],
+          "explain_execution_ms": [
+            0.185,
+            0.19,
+            0.222
+          ],
+          "plan_nodes": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan [experiment_channel_idx]",
+            "Limit",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "range_median": {
+          "count": 300,
+          "mean_ms": 0.40920349333333333,
+          "p50_ms": 0.355592,
+          "p95_ms": 0.744146,
+          "round_means_ms": [
+            0.3895987400000003,
+            0.44978586999999975,
+            0.38822587
+          ],
+          "round_p95_ms": [
+            0.825009,
+            0.975404,
+            0.51294
+          ],
+          "explain_execution_ms": [
+            0.187,
+            0.178,
+            0.166
+          ],
+          "plan_nodes": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan [experiment_channel_idx]",
+            "Limit",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "recent_quiet": {
+          "count": 300,
+          "mean_ms": 0.24379759333333334,
+          "p50_ms": 0.241135,
+          "p95_ms": 0.290289,
+          "round_means_ms": [
+            0.22318593000000003,
+            0.26257598999999987,
+            0.24563086000000006
+          ],
+          "round_p95_ms": [
+            0.263749,
+            0.300377,
+            0.276042
+          ],
+          "explain_execution_ms": [
+            0.073,
+            0.087,
+            0.081
+          ],
+          "plan_nodes": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan [experiment_channel_idx]",
+            "Limit",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "range_quiet": {
+          "count": 300,
+          "mean_ms": 0.24137332333333333,
+          "p50_ms": 0.218473,
+          "p95_ms": 0.417149,
+          "round_means_ms": [
+            0.20372129999999994,
+            0.24627819999999992,
+            0.27412047000000006
+          ],
+          "round_p95_ms": [
+            0.285068,
+            0.374829,
+            0.521065
+          ],
+          "explain_execution_ms": [
+            0.067,
+            0.062,
+            0.104
+          ],
+          "plan_nodes": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan [experiment_channel_idx]",
+            "Limit",
+            "Sort"
+          ],
+          "returned_rows": 22
+        }
+      },
+      "writes": {
+        "count": 3000,
+        "mean_ms": 0.630018645,
+        "p50_ms": 0.463586,
+        "p95_ms": 1.023185,
+        "round_means_ms": [
+          0.5080627190000001,
+          0.5265403250000006,
+          0.8554528909999993
+        ],
+        "round_p95_ms": [
+          0.80453,
+          0.86253,
+          1.342148
+        ],
+        "round_committed_tps": [
+          1966.7363443329893,
+          1897.4465147681547,
+          1168.1071908610918
+        ],
+        "committed_tps": 1585.9870993758127
+      },
+      "index_bytes_by_round": [
+        720896,
+        720896,
+        720896
+      ],
+      "index_build_ms_by_round": [
+        50.349959,
+        46.095771,
+        62.485335
+      ]
+    },
+    {
+      "dataset": "messaging_bench_100k",
+      "messages": 100000,
+      "configuration": "history",
+      "reads": {
+        "recent_hot": {
+          "count": 300,
+          "mean_ms": 0.21046455,
+          "p50_ms": 0.197453,
+          "p95_ms": 0.276002,
+          "round_means_ms": [
+            0.20726953999999992,
+            0.18244771999999998,
+            0.24167638999999996
+          ],
+          "round_p95_ms": [
+            0.263047,
+            0.210658,
+            0.334051
+          ],
+          "explain_execution_ms": [
+            0.022,
+            0.027,
+            0.021
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "returned_rows": 50
+        },
+        "range_hot": {
+          "count": 300,
+          "mean_ms": 0.26573422,
+          "p50_ms": 0.239974,
+          "p95_ms": 0.468265,
+          "round_means_ms": [
+            0.26795156000000003,
+            0.28467998,
+            0.24457112000000003
+          ],
+          "round_p95_ms": [
+            0.525493,
+            0.395858,
+            0.334081
+          ],
+          "explain_execution_ms": [
+            0.057,
+            0.028,
+            0.053
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "returned_rows": 50
+        },
+        "recent_median": {
+          "count": 300,
+          "mean_ms": 0.19372671333333333,
+          "p50_ms": 0.177325,
+          "p95_ms": 0.314855,
+          "round_means_ms": [
+            0.21898291999999997,
+            0.16049694000000006,
+            0.20170027999999995
+          ],
+          "round_p95_ms": [
+            0.348518,
+            0.214365,
+            0.335795
+          ],
+          "explain_execution_ms": [
+            0.027,
+            0.026,
+            0.027
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "returned_rows": 50
+        },
+        "range_median": {
+          "count": 300,
+          "mean_ms": 0.19725999333333333,
+          "p50_ms": 0.174219,
+          "p95_ms": 0.268307,
+          "round_means_ms": [
+            0.1669351399999999,
+            0.22134687999999994,
+            0.20349796000000014
+          ],
+          "round_p95_ms": [
+            0.20105,
+            0.28584,
+            0.269379
+          ],
+          "explain_execution_ms": [
+            0.03,
+            0.031,
+            0.028
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "returned_rows": 50
+        },
+        "recent_quiet": {
+          "count": 300,
+          "mean_ms": 0.20700952666666667,
+          "p50_ms": 0.206621,
+          "p95_ms": 0.263839,
+          "round_means_ms": [
+            0.19914217000000003,
+            0.21155738000000002,
+            0.21032903
+          ],
+          "round_p95_ms": [
+            0.251615,
+            0.237879,
+            0.273988
+          ],
+          "explain_execution_ms": [
+            0.03,
+            0.031,
+            0.027
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "returned_rows": 50
+        },
+        "range_quiet": {
+          "count": 300,
+          "mean_ms": 0.22562407666666667,
+          "p50_ms": 0.212632,
+          "p95_ms": 0.310035,
+          "round_means_ms": [
+            0.21474090000000015,
+            0.24692662,
+            0.21520471
+          ],
+          "round_p95_ms": [
+            0.263738,
+            0.360151,
+            0.226969
+          ],
+          "explain_execution_ms": [
+            0.042,
+            0.051,
+            0.039
+          ],
+          "plan_nodes": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan [experiment_history_idx]",
+            "Limit",
+            "Sort"
+          ],
+          "returned_rows": 22
+        }
+      },
+      "writes": {
+        "count": 3000,
+        "mean_ms": 0.543592296,
+        "p50_ms": 0.459368,
+        "p95_ms": 0.929607,
+        "round_means_ms": [
+          0.5336087480000009,
+          0.5523689230000004,
+          0.5447992170000006
+        ],
+        "round_p95_ms": [
+          0.903046,
+          0.986795,
+          0.903107
+        ],
+        "round_committed_tps": [
+          1872.5309532456247,
+          1808.8205993351964,
+          1834.0050064888749
+        ],
+        "committed_tps": 1838.0801250153286
+      },
+      "index_bytes_by_round": [
+        4079616,
+        4079616,
+        4079616
+      ],
+      "index_build_ms_by_round": [
+        77.921382,
+        66.775412,
+        76.416949
+      ]
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "configuration": "baseline",
+      "reads": {
+        "recent_hot": {
+          "count": 300,
+          "mean_ms": 72.38921724,
+          "p50_ms": 72.163286,
+          "p95_ms": 81.331066,
+          "round_means_ms": [
+            69.84157763999998,
+            73.32285633000001,
+            74.00321775
+          ],
+          "round_p95_ms": [
+            79.616572,
+            81.147257,
+            81.331066
+          ],
+          "explain_execution_ms": [
+            75.294,
+            86.587,
+            79.224
+          ],
+          "plan_nodes": [
+            "Gather Merge",
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "range_hot": {
+          "count": 300,
+          "mean_ms": 64.83092586666666,
+          "p50_ms": 58.118479,
+          "p95_ms": 65.314649,
+          "round_means_ms": [
+            77.61732015000001,
+            58.21965402999997,
+            58.65580342000002
+          ],
+          "round_p95_ms": [
+            70.166191,
+            63.834194,
+            65.031449
+          ],
+          "explain_execution_ms": [
+            60.214,
+            63.188,
+            53.687
+          ],
+          "plan_nodes": [
+            "Gather Merge",
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "recent_median": {
+          "count": 300,
+          "mean_ms": 44.86113718,
+          "p50_ms": 44.457696,
+          "p95_ms": 51.487303,
+          "round_means_ms": [
+            44.730044629999995,
+            44.438859009999994,
+            45.4145079
+          ],
+          "round_p95_ms": [
+            53.904651,
+            49.860623,
+            51.487303
+          ],
+          "explain_execution_ms": [
+            46.263,
+            41.328,
+            43.691
+          ],
+          "plan_nodes": [
+            "Gather Merge",
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "range_median": {
+          "count": 300,
+          "mean_ms": 52.48331508,
+          "p50_ms": 52.232599,
+          "p95_ms": 59.65694,
+          "round_means_ms": [
+            51.5363353,
+            52.74420888,
+            53.16940105999999
+          ],
+          "round_p95_ms": [
+            58.06585,
+            60.160732,
+            59.65694
+          ],
+          "explain_execution_ms": [
+            52.841,
+            52.592,
+            52.691
+          ],
+          "plan_nodes": [
+            "Gather Merge",
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "recent_quiet": {
+          "count": 300,
+          "mean_ms": 45.17680002,
+          "p50_ms": 44.894185,
+          "p95_ms": 51.146306,
+          "round_means_ms": [
+            44.251949270000004,
+            45.65479616,
+            45.623654630000004
+          ],
+          "round_p95_ms": [
+            49.510889,
+            51.202071,
+            51.407542
+          ],
+          "explain_execution_ms": [
+            38.173,
+            47.863,
+            49.577
+          ],
+          "plan_nodes": [
+            "Gather Merge",
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "range_quiet": {
+          "count": 300,
+          "mean_ms": 53.05372658666667,
+          "p50_ms": 52.791772,
+          "p95_ms": 60.468041,
+          "round_means_ms": [
+            51.83853203000004,
+            53.05174573,
+            54.270902
+          ],
+          "round_p95_ms": [
+            57.387667,
+            61.011047,
+            60.877358
+          ],
+          "explain_execution_ms": [
+            48.614,
+            49.07,
+            56.023
+          ],
+          "plan_nodes": [
+            "Gather Merge",
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "returned_rows": 50
+        }
+      },
+      "writes": {
+        "count": 3000,
+        "mean_ms": 0.5280100023333333,
+        "p50_ms": 0.455154,
+        "p95_ms": 0.884525,
+        "round_means_ms": [
+          0.54592017,
+          0.5154150820000009,
+          0.5226947549999997
+        ],
+        "round_p95_ms": [
+          0.890335,
+          0.861184,
+          0.866444
+        ],
+        "round_committed_tps": [
+          1829.9852965439386,
+          1938.5203204219783,
+          1911.0991568886027
+        ],
+        "committed_tps": 1892.0653199627704
+      },
+      "index_bytes_by_round": [
+        0,
+        0,
+        0
+      ],
+      "index_build_ms_by_round": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "configuration": "channel",
+      "reads": {
+        "recent_hot": {
+          "count": 300,
+          "mean_ms": 122.28774788666666,
+          "p50_ms": 122.015692,
+          "p95_ms": 131.334687,
+          "round_means_ms": [
+            119.77419265999998,
+            123.90720818999993,
+            123.18184281000002
+          ],
+          "round_p95_ms": [
+            127.650799,
+            131.334687,
+            133.274572
+          ],
+          "explain_execution_ms": [
+            127.426,
+            126.805,
+            126.306
+          ],
+          "plan_nodes": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan [experiment_channel_idx]",
+            "Gather Merge",
+            "Limit",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "range_hot": {
+          "count": 300,
+          "mean_ms": 111.03188245,
+          "p50_ms": 111.086098,
+          "p95_ms": 118.684948,
+          "round_means_ms": [
+            109.79898436000006,
+            111.73812281000002,
+            111.55854018
+          ],
+          "round_p95_ms": [
+            117.93202,
+            118.904154,
+            118.23877
+          ],
+          "explain_execution_ms": [
+            103.976,
+            116.627,
+            115.94
+          ],
+          "plan_nodes": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan [experiment_channel_idx]",
+            "Gather Merge",
+            "Limit",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "recent_median": {
+          "count": 300,
+          "mean_ms": 3.1308107233333335,
+          "p50_ms": 2.874829,
+          "p95_ms": 4.550146,
+          "round_means_ms": [
+            3.2189270500000005,
+            3.0956023999999998,
+            3.077902720000001
+          ],
+          "round_p95_ms": [
+            4.271793,
+            4.273301,
+            4.617373
+          ],
+          "explain_execution_ms": [
+            2.53,
+            3.066,
+            2.446
+          ],
+          "plan_nodes": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan [experiment_channel_idx]",
+            "Limit",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "range_median": {
+          "count": 300,
+          "mean_ms": 2.8362423933333334,
+          "p50_ms": 2.597264,
+          "p95_ms": 4.017706,
+          "round_means_ms": [
+            2.8192981600000007,
+            3.057072539999999,
+            2.632356480000001
+          ],
+          "round_p95_ms": [
+            4.14302,
+            4.192548,
+            3.845309
+          ],
+          "explain_execution_ms": [
+            2.541,
+            2.226,
+            2.101
+          ],
+          "plan_nodes": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan [experiment_channel_idx]",
+            "Limit",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "recent_quiet": {
+          "count": 300,
+          "mean_ms": 1.3464860866666666,
+          "p50_ms": 1.232716,
+          "p95_ms": 2.073942,
+          "round_means_ms": [
+            1.3478445200000004,
+            1.3315653799999996,
+            1.3600483599999997
+          ],
+          "round_p95_ms": [
+            2.006011,
+            2.032954,
+            2.14462
+          ],
+          "explain_execution_ms": [
+            1.183,
+            1.032,
+            1.009
+          ],
+          "plan_nodes": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan [experiment_channel_idx]",
+            "Limit",
+            "Sort"
+          ],
+          "returned_rows": 50
+        },
+        "range_quiet": {
+          "count": 300,
+          "mean_ms": 1.2287932633333334,
+          "p50_ms": 1.13255,
+          "p95_ms": 1.93611,
+          "round_means_ms": [
+            1.1911637100000003,
+            1.3065842300000003,
+            1.18863185
+          ],
+          "round_p95_ms": [
+            1.674693,
+            2.10499,
+            1.88106
+          ],
+          "explain_execution_ms": [
+            0.849,
+            0.826,
+            0.725
+          ],
+          "plan_nodes": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan [experiment_channel_idx]",
+            "Limit",
+            "Sort"
+          ],
+          "returned_rows": 50
+        }
+      },
+      "writes": {
+        "count": 3000,
+        "mean_ms": 0.5404955963333333,
+        "p50_ms": 0.458841,
+        "p95_ms": 0.916777,
+        "round_means_ms": [
+          0.5366958170000004,
+          0.5323612819999998,
+          0.5524296900000001
+        ],
+        "round_p95_ms": [
+          0.902229,
+          0.866773,
+          0.934113
+        ],
+        "round_committed_tps": [
+          1861.7846349233864,
+          1876.8534479123834,
+          1808.4383240437444
+        ],
+        "committed_tps": 1848.5552718867386
+      },
+      "index_bytes_by_round": [
+        7004160,
+        7004160,
+        7004160
+      ],
+      "index_build_ms_by_round": [
+        619.027282,
+        529.493217,
+        623.650808
+      ]
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "configuration": "history",
+      "reads": {
+        "recent_hot": {
+          "count": 300,
+          "mean_ms": 0.24910824666666667,
+          "p50_ms": 0.16352,
+          "p95_ms": 0.509706,
+          "round_means_ms": [
+            0.1484293599999999,
+            0.4006314299999999,
+            0.19826395000000002
+          ],
+          "round_p95_ms": [
+            0.17387,
+            0.541797,
+            0.456055
+          ],
+          "explain_execution_ms": [
+            0.032,
+            0.043,
+            0.047
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "returned_rows": 50
+        },
+        "range_hot": {
+          "count": 300,
+          "mean_ms": 0.24150825,
+          "p50_ms": 0.226108,
+          "p95_ms": 0.372807,
+          "round_means_ms": [
+            0.24037959999999994,
+            0.2793477299999999,
+            0.20479741999999998
+          ],
+          "round_p95_ms": [
+            0.350343,
+            0.434023,
+            0.224986
+          ],
+          "explain_execution_ms": [
+            0.05,
+            0.028,
+            0.024
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "returned_rows": 50
+        },
+        "recent_median": {
+          "count": 300,
+          "mean_ms": 0.22953473,
+          "p50_ms": 0.212774,
+          "p95_ms": 0.462036,
+          "round_means_ms": [
+            0.16107775,
+            0.22442089999999998,
+            0.30310554
+          ],
+          "round_p95_ms": [
+            0.20579,
+            0.265393,
+            0.56396
+          ],
+          "explain_execution_ms": [
+            0.029,
+            0.032,
+            0.028
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "returned_rows": 50
+        },
+        "range_median": {
+          "count": 300,
+          "mean_ms": 0.23738281,
+          "p50_ms": 0.221029,
+          "p95_ms": 0.363349,
+          "round_means_ms": [
+            0.22280054000000005,
+            0.27248397,
+            0.21686391999999993
+          ],
+          "round_p95_ms": [
+            0.295419,
+            0.421339,
+            0.254262
+          ],
+          "explain_execution_ms": [
+            0.029,
+            0.031,
+            0.03
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "returned_rows": 50
+        },
+        "recent_quiet": {
+          "count": 300,
+          "mean_ms": 0.20316247333333334,
+          "p50_ms": 0.191133,
+          "p95_ms": 0.263489,
+          "round_means_ms": [
+            0.23361413000000014,
+            0.18673469999999995,
+            0.18913858999999994
+          ],
+          "round_p95_ms": [
+            0.314816,
+            0.243602,
+            0.22131
+          ],
+          "explain_execution_ms": [
+            0.026,
+            0.05,
+            0.028
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "returned_rows": 50
+        },
+        "range_quiet": {
+          "count": 300,
+          "mean_ms": 0.20688749666666667,
+          "p50_ms": 0.197023,
+          "p95_ms": 0.290791,
+          "round_means_ms": [
+            0.24872698000000004,
+            0.16167963999999993,
+            0.21025587
+          ],
+          "round_p95_ms": [
+            0.365953,
+            0.181694,
+            0.236429
+          ],
+          "explain_execution_ms": [
+            0.047,
+            0.03,
+            0.031
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "returned_rows": 50
+        }
+      },
+      "writes": {
+        "count": 3000,
+        "mean_ms": 0.550959011,
+        "p50_ms": 0.45874,
+        "p95_ms": 0.898633,
+        "round_means_ms": [
+          0.5214706129999995,
+          0.6072970549999999,
+          0.5241093649999994
+        ],
+        "round_p95_ms": [
+          0.834371,
+          0.956092,
+          0.855994
+        ],
+        "round_committed_tps": [
+          1915.8542153188664,
+          1645.2970386861293,
+          1906.3855606346604
+        ],
+        "committed_tps": 1813.4490130040797
+      },
+      "index_bytes_by_round": [
+        40599552,
+        40599552,
+        40599552
+      ],
+      "index_build_ms_by_round": [
+        720.826312,
+        1008.044849,
+        1340.330028
+      ]
+    }
+  ]
+}

@@ -5,8 +5,8 @@ query optimization, and transaction concurrency. Stack: Go, pgx v5,
 `net/http`, and PostgreSQL 15 through Docker Compose.
 
 **Status:** SQL schema/functions/view and the six-endpoint Go HTTP API are implemented
-with correctness tests. A deterministic data generator is available; formal
-performance experiments are pending.
+with correctness tests. Synthetic datasets and the controlled indexing study are
+complete; pagination and isolation/concurrency studies are next.
 
 ## Database design
 
@@ -63,7 +63,7 @@ Inside `psql`, use `\dt` to list tables, `\d messages` for table details, and `\
 to exit. Stop containers with `docker compose down`; the `postgres_data` volume
 preserves database files. SQL scripts are mounted read-only at `/sql`.
 
-## Planned experiments
+## Experiments
 
 Generate isolated benchmark databases with 100,000 and 1,000,000 messages:
 
@@ -75,13 +75,27 @@ docker compose --profile data run --rm --build seed -database messaging_bench_1m
 Existing database names are refused. See [experiments/README.md](experiments/README.md)
 for the data model, validation, saved manifests/plans, and output capture.
 
-Use reproducible datasets of 100,000 and 1,000,000 messages with skewed channel
-activity. Keep data and settings comparable, update planner statistics with
-`ANALYZE`, and document repeated trials and cache conditions.
+**Measured indexing result:** retrieving the newest 50 messages in the busiest
+channel of the 1,000,000-message dataset was approximately **291× faster** with
+the composite history index. Client query latencies below pool 300 observations
+per configuration across three rounds after warm-up:
+
+| Configuration | Mean latency (ms) | p95 latency (ms) |
+|---|---:|---:|
+| Baseline | 72.389 | 81.331 |
+| Channel-only index | 122.288 | 131.335 |
+| Composite history index | 0.249 | 0.510 |
+
+The composite index supplies channel filtering and message order, allowing an
+ordered scan to stop after 50 rows. The channel-only index still required heap
+access and sorting, making this hot-channel query about 69% slower than baseline.
+These are warmed query measurements on one machine; HTTP handling is excluded.
+See the [full indexing analysis](experiments/indexing/README.md) for plans, raw
+measurements, write/storage costs, graphs, and reproduction commands.
 
 | Experiment | Comparison | Evidence |
 |---|---|---|
-| Indexing (primary study) | Baseline versus `(channel_id)` versus `(channel_id, created_at DESC, message_id DESC)`, testing added indexes separately. | `EXPLAIN (ANALYZE, BUFFERS)`, latency, index storage, and insert overhead. |
+| Indexing (measured) | Baseline versus `(channel_id)` versus `(channel_id, created_at DESC, message_id DESC)`, testing added indexes separately. | [Results and graphs](experiments/indexing/README.md). |
 | Pagination | OFFSET versus keyset pagination at equivalent shallow and deep positions, using the same history index. | Matching results, execution plans, and latency across channel sizes. |
 | Concurrency | READ COMMITTED, REPEATABLE READ, and SERIALIZABLE snapshot visibility; message inserts with 1, 4, 8, and 16 workers. | Visibility of concurrent commits, committed transactions/second, latency, failures/retries, and final row counts. |
 
@@ -107,10 +121,11 @@ from end-to-end Go latency. Save raw measurements, query plans, and graphs.
 - [sql/schema_test.sql](sql/schema_test.sql): Isolated SQL correctness checks.
 - [cmd/server](cmd/server): Go HTTP handlers, startup, and tests.
 - [cmd/seed](cmd/seed): Streaming synthetic data loader and validation.
-- [experiments](experiments): Dataset documentation and initial baseline manifests.
+- [cmd/benchmark](cmd/benchmark): Controlled indexing runner and tests.
+- [experiments](experiments): Datasets, indexing measurements, and report figures.
 - [docs/backend.md](docs/backend.md): API usage and backend decisions.
 - [docs/database-design.md](docs/database-design.md): Schema rationale and business rules.
 
-Next: controlled performance experiments. Use the functions for server
+Next: pagination and isolation/concurrency experiments. Use the functions for server
 creation and message insertion; direct table writes can bypass membership rules.
 Owner departure, ownership transfer, and a frontend are outside scope.

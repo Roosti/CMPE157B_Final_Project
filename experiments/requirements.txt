@@ -1,0 +1,2 @@
+# Optional plotting tool; not a backend dependency.
+matplotlib==3.11.2

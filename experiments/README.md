@@ -80,7 +80,9 @@ between runs even when the logical data is identical.
 Plans are captured after loading, validation, and statistics collection have
 accessed the data. They are **initial diagnostic evidence**, not cold-cache tests
 or repeated performance results. Indexing comparisons, latency distributions,
-throughput measurements, and graphs remain separate experiments.
+throughput measurements, and graphs require separate controlled experiments.
+The completed [indexing study](indexing/README.md) provides those measurements for
+the three index configurations; it does not replace these original seed manifests.
 
 Reference manifests for this milestone are stored in `experiments/datasets/`.
 The message rows remain in the local PostgreSQL volume and are reproduced from

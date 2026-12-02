@@ -1,0 +1,19 @@
+Local Docker host captured before the indexing_v1 experiment.
+Zero Docker resource limits below mean no explicit per-container limit.
+The parent commit predates the benchmark implementation; the SHA-256 entries
+identify the exact benchmark source collected with these measurements.
+
+{"docker_version":"29.10.1","daemon_cpus":12,"daemon_memory_bytes":16087453696}
+{"postgres_image_id":"sha256:9b1d34adbce1dd07ee6e94b4a2cf698884b89bd44a6c9c12f5da8f3acbfe4957","memory_limit_bytes":0,"nano_cpus":0,"cpuset":""}
+Architecture:                            x86_64
+CPU(s):                                  12
+Model name:                              AMD Ryzen 5 PRO 4650U with Radeon Graphics
+Thread(s) per core:                      2
+Core(s) per socket:                      6
+Socket(s):                               1
+Linux 7.3.6-arch1-2 x86_64 GNU/Linux
+8a84062b4290635d3a955e3abb293c369fb38481
+c9e63270adc6266b3c3b664ecd5e20604fc42e9c825104c03840c06401340ae2  cmd/benchmark/indexing.go
+e8432ec36634c47ff91dfa00144bd7a9fbb3df2606f7172c529a94872078d429  cmd/benchmark/indexing_test.go
+b7cf895f56514be4751848d7633f896165ed6b7adcaaa413404ea7d5fc98dbc6  cmd/benchmark/main.go
+8a121bcb303c08ba97bf1eff9f1f4d374f2e745f5119021419dc424d3cef566c  cmd/benchmark/workload.go
