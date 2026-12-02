@@ -31,7 +31,7 @@ Users and servers therefore have a many-to-many membership relationship, represe
 
 Notation: **PK** means primary key, **FK** means foreign key, and **UNIQUE** identifies an additional uniqueness constraint. All attributes are required (`NOT NULL`).
 
-The following is relational schema notation, not executable SQL. The PostgreSQL implementation will define these tables using `CREATE TABLE` statements.
+The following is relational schema notation, not executable SQL. The executable `CREATE TABLE` statements are in [sql/schema.sql](../sql/schema.sql).
 
 ```text
 USERS (
