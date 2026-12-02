@@ -4,8 +4,9 @@ A DB 157B project using a Discord-inspired messaging backend to evaluate indexin
 query optimization, and transaction concurrency. Planned stack: Go, pgx v5,
 `net/http`, and PostgreSQL 15 through Docker Compose.
 
-**Status:** Five-table schema and SQL correctness checks implemented. The Go
-backend, data generator, and experiments are pending; no benchmark results yet.
+**Status:** Five-table schema, server/message functions, a message-details view,
+and SQL correctness checks implemented. Go backend, data generator, and experiments
+are pending; no benchmark results yet.
 
 ## Database design
 
@@ -26,13 +27,17 @@ docker compose up -d --wait db
 # Create tables ONCE in the empty database; skip if already applied.
 docker compose exec -T db psql -X -U messaging -d messaging -v ON_ERROR_STOP=1 --single-transaction -f /sql/schema.sql
 
+# Install or update the functions and view after the tables exist.
+docker compose exec -T db psql -X -U messaging -d messaging -v ON_ERROR_STOP=1 --single-transaction -f /sql/operations.sql
+
 # Run correctness checks; safe to repeat.
 docker compose exec -T db psql -X -U messaging -d messaging -f /sql/schema_test.sql
 ```
 
 Schema creation is explicit and atomic; rerunning it against existing tables fails.
-Tests exercise valid inserts, constraints, and message ordering in a separate schema
-and roll back all test data. Application tables are untouched.
+Tests cover constraints, ordering, membership checks, atomic server creation, caller
+rollback, and the view in a separate schema. All test data rolls back; application
+tables are untouched.
 
 Connection: `localhost:5432`, database/user `messaging`, password `messaging_dev`.
 These are public local-demo credentials for synthetic data; never reuse them for
@@ -78,10 +83,10 @@ from end-to-end Go latency. Save raw measurements, query plans, and graphs.
 
 - [docker-compose.yml](docker-compose.yml): PostgreSQL service, health check, and storage.
 - [sql/schema.sql](sql/schema.sql): Five tables, generated IDs, defaults, and constraints.
+- [sql/operations.sql](sql/operations.sql): `create_server`, `send_message`, and `message_details`.
 - [sql/schema_test.sql](sql/schema_test.sql): Isolated SQL correctness checks.
 - [docs/database-design.md](docs/database-design.md): Schema rationale and business rules.
 
-Next: transactional server creation with owner membership, membership-checked
-message insertion, a view, and the Go backend. Foreign keys alone do not enforce
-server membership. Owner departure, ownership transfer, and a frontend are outside
-scope.
+Next: Go backend, data generation, and experiments. Use the functions for server
+creation and message insertion; direct table writes can bypass membership rules.
+Owner departure, ownership transfer, and a frontend are outside scope.

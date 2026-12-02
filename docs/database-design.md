@@ -87,7 +87,7 @@ Two business rules require enforcement beyond these foreign keys:
 1. A server's owner must also be a member of that server.
 2. A message's author must belong to the server containing its channel when the message is sent.
 
-The implementation will create the owner's membership when creating a server and enforce author membership when sending a message. Existing messages should remain valid historical records if an author later leaves the server.
+The `create_server` and `send_message` functions implement these rules for the supported write path. Direct table writes can bypass them. Existing messages remain valid historical records if an author later leaves the server.
 
 An owner would need to transfer ownership or delete the server before leaving it. Owner-departure enforcement and ownership-transfer operations are outside the project scope and will not be implemented.
 
@@ -140,3 +140,17 @@ The planned indexing experiment will evaluate a composite index on:
 ```
 
 Indexes are physical access structures and do not change the logical normalization of the tables.
+
+## 6. Database Operations
+
+[sql/operations.sql](../sql/operations.sql) defines two functions and a regular view:
+
+- `create_server(server_name, owner_user_id)` returns the created server and inserts its owner's membership in the same transaction. A failure in either insert rolls back the operation.
+- `send_message(channel_id, author_user_id, message_body)` checks membership in the channel's server, inserts the message, and returns it. An unknown channel or missing membership raises SQLSTATE `42501`; existing table constraints validate the message body.
+- `message_details` joins each message to its author's current username and display name. It stores no additional data and guarantees no ordering; callers must specify `ORDER BY`.
+
+The functions participate in the caller's transaction, so several operations can be committed or rolled back together. They use the caller's privileges; they do not implement authentication or prevent a privileged client from writing directly to tables.
+
+The membership check acquires `FOR KEY SHARE` row locks on the matching channel and membership until the transaction ends. These locks allow simultaneous sends while blocking deletion or key changes to the checked rows. This prevents membership removal between the check and insert. The application does not support moving channels between servers.
+
+The SQL checks in [sql/schema_test.sql](../sql/schema_test.sql) use an isolated schema and roll back afterward. They include a forced failure on the owner-membership insert to verify that no partial server remains, plus checks for rejected messages, caller rollback, and live author information in the view.
