@@ -1,4 +1,15 @@
 services:
+  seed:
+    profiles: ["data"]
+    build:
+      context: .
+      target: seed
+    environment:
+      DATABASE_URL: postgres://messaging:messaging_dev@db:5432/postgres?sslmode=disable
+    depends_on:
+      db:
+        condition: service_healthy
+
   api:
     build: .
     environment:

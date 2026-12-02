@@ -1,0 +1,5 @@
+# Keep the report, presentation notes, and any exports local.
+/docs/project-report.*
+
+# Additional local benchmark runs; reference manifests live in experiments/datasets.
+/experiments/local/

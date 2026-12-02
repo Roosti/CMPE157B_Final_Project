@@ -1,0 +1,12 @@
+{
+  "check": "stored_message_prefix",
+  "databases": [
+    "messaging_bench_100k",
+    "messaging_bench_1m"
+  ],
+  "rows_compared_per_database": 100000,
+  "query": "COPY (SELECT message_id, channel_id, author_user_id, message_body, created_at FROM messages WHERE message_id <= 100000 ORDER BY message_id) TO STDOUT",
+  "serialization": "PostgreSQL COPY text output",
+  "sha256": "20b56d6cb3b25a9468f0587348e9056c0bc6ea88a10185b98c4aad22f326f1fb",
+  "matched": true
+}

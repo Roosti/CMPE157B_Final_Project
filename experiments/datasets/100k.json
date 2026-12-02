@@ -1,0 +1,894 @@
+{
+  "baseline_indexes": {
+    "channels_pkey": "CREATE UNIQUE INDEX channels_pkey ON public.channels USING btree (channel_id)",
+    "channels_server_id_channel_name_key": "CREATE UNIQUE INDEX channels_server_id_channel_name_key ON public.channels USING btree (server_id, channel_name)",
+    "messages_pkey": "CREATE UNIQUE INDEX messages_pkey ON public.messages USING btree (message_id)",
+    "server_memberships_pkey": "CREATE UNIQUE INDEX server_memberships_pkey ON public.server_memberships USING btree (server_id, user_id)",
+    "servers_pkey": "CREATE UNIQUE INDEX servers_pkey ON public.servers USING btree (server_id)",
+    "users_pkey": "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (user_id)",
+    "users_username_key": "CREATE UNIQUE INDEX users_username_key ON public.users USING btree (username)"
+  },
+  "baseline_plans": [
+    {
+      "name": "hot",
+      "channel_id": 1,
+      "sql": "SELECT message_id, channel_id, author_user_id, message_body, created_at\nFROM messages WHERE channel_id = $1 ORDER BY created_at DESC, message_id DESC LIMIT $2",
+      "limit": 50,
+      "explain_analyze_buffers": [
+        {
+          "Plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 4609.18,
+            "Total Cost": 4609.30,
+            "Plan Rows": 50,
+            "Plan Width": 164,
+            "Actual Startup Time": 16.308,
+            "Actual Total Time": 16.315,
+            "Actual Rows": 50,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 2440,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 4609.18,
+                "Total Cost": 4678.35,
+                "Plan Rows": 27670,
+                "Plan Width": 164,
+                "Actual Startup Time": 16.307,
+                "Actual Total Time": 16.310,
+                "Actual Rows": 50,
+                "Actual Loops": 1,
+                "Sort Key": [
+                  "created_at DESC",
+                  "message_id DESC"
+                ],
+                "Sort Method": "top-N heapsort",
+                "Sort Space Used": 51,
+                "Sort Space Type": "Memory",
+                "Shared Hit Blocks": 2440,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "messages",
+                    "Alias": "messages",
+                    "Startup Cost": 0.00,
+                    "Total Cost": 3690.00,
+                    "Plan Rows": 27670,
+                    "Plan Width": 164,
+                    "Actual Startup Time": 0.006,
+                    "Actual Total Time": 9.514,
+                    "Actual Rows": 27826,
+                    "Actual Loops": 1,
+                    "Filter": "(channel_id = '1'::bigint)",
+                    "Rows Removed by Filter": 72174,
+                    "Shared Hit Blocks": 2440,
+                    "Shared Read Blocks": 0,
+                    "Shared Dirtied Blocks": 0,
+                    "Shared Written Blocks": 0,
+                    "Local Hit Blocks": 0,
+                    "Local Read Blocks": 0,
+                    "Local Dirtied Blocks": 0,
+                    "Local Written Blocks": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "Planning": {
+            "Shared Hit Blocks": 20,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "Planning Time": 0.083,
+          "Triggers": [],
+          "Execution Time": 16.328
+        }
+      ]
+    },
+    {
+      "name": "median",
+      "channel_id": 51,
+      "sql": "SELECT message_id, channel_id, author_user_id, message_body, created_at\nFROM messages WHERE channel_id = $1 ORDER BY created_at DESC, message_id DESC LIMIT $2",
+      "limit": 50,
+      "explain_analyze_buffers": [
+        {
+          "Plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 3698.30,
+            "Total Cost": 3698.43,
+            "Plan Rows": 50,
+            "Plan Width": 164,
+            "Actual Startup Time": 7.690,
+            "Actual Total Time": 7.696,
+            "Actual Rows": 50,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 2440,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 3698.30,
+                "Total Cost": 3698.93,
+                "Plan Rows": 250,
+                "Plan Width": 164,
+                "Actual Startup Time": 7.689,
+                "Actual Total Time": 7.692,
+                "Actual Rows": 50,
+                "Actual Loops": 1,
+                "Sort Key": [
+                  "created_at DESC",
+                  "message_id DESC"
+                ],
+                "Sort Method": "top-N heapsort",
+                "Sort Space Used": 51,
+                "Sort Space Type": "Memory",
+                "Shared Hit Blocks": 2440,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "messages",
+                    "Alias": "messages",
+                    "Startup Cost": 0.00,
+                    "Total Cost": 3690.00,
+                    "Plan Rows": 250,
+                    "Plan Width": 164,
+                    "Actual Startup Time": 0.020,
+                    "Actual Total Time": 7.617,
+                    "Actual Rows": 249,
+                    "Actual Loops": 1,
+                    "Filter": "(channel_id = '51'::bigint)",
+                    "Rows Removed by Filter": 99751,
+                    "Shared Hit Blocks": 2440,
+                    "Shared Read Blocks": 0,
+                    "Shared Dirtied Blocks": 0,
+                    "Shared Written Blocks": 0,
+                    "Local Hit Blocks": 0,
+                    "Local Read Blocks": 0,
+                    "Local Dirtied Blocks": 0,
+                    "Local Written Blocks": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "Planning": {
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "Planning Time": 0.061,
+          "Triggers": [],
+          "Execution Time": 7.712
+        }
+      ]
+    },
+    {
+      "name": "quiet",
+      "channel_id": 95,
+      "sql": "SELECT message_id, channel_id, author_user_id, message_body, created_at\nFROM messages WHERE channel_id = $1 ORDER BY created_at DESC, message_id DESC LIMIT $2",
+      "limit": 50,
+      "explain_analyze_buffers": [
+        {
+          "Plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 3693.65,
+            "Total Cost": 3693.78,
+            "Plan Rows": 50,
+            "Plan Width": 164,
+            "Actual Startup Time": 7.564,
+            "Actual Total Time": 7.571,
+            "Actual Rows": 50,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 2440,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 3693.65,
+                "Total Cost": 3693.93,
+                "Plan Rows": 110,
+                "Plan Width": 164,
+                "Actual Startup Time": 7.563,
+                "Actual Total Time": 7.566,
+                "Actual Rows": 50,
+                "Actual Loops": 1,
+                "Sort Key": [
+                  "created_at DESC",
+                  "message_id DESC"
+                ],
+                "Sort Method": "quicksort",
+                "Sort Space Used": 51,
+                "Sort Space Type": "Memory",
+                "Shared Hit Blocks": 2440,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "messages",
+                    "Alias": "messages",
+                    "Startup Cost": 0.00,
+                    "Total Cost": 3690.00,
+                    "Plan Rows": 110,
+                    "Plan Width": 164,
+                    "Actual Startup Time": 0.020,
+                    "Actual Total Time": 7.533,
+                    "Actual Rows": 100,
+                    "Actual Loops": 1,
+                    "Filter": "(channel_id = '95'::bigint)",
+                    "Rows Removed by Filter": 99900,
+                    "Shared Hit Blocks": 2440,
+                    "Shared Read Blocks": 0,
+                    "Shared Dirtied Blocks": 0,
+                    "Shared Written Blocks": 0,
+                    "Local Hit Blocks": 0,
+                    "Local Read Blocks": 0,
+                    "Local Dirtied Blocks": 0,
+                    "Local Written Blocks": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "Planning": {
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "Planning Time": 0.059,
+          "Triggers": [],
+          "Execution Time": 7.587
+        }
+      ]
+    }
+  ],
+  "channels_by_activity": [
+    {
+      "channel_id": 1,
+      "server_id": 1,
+      "messages": 27826
+    },
+    {
+      "channel_id": 2,
+      "server_id": 2,
+      "messages": 11954
+    },
+    {
+      "channel_id": 3,
+      "server_id": 3,
+      "messages": 7581
+    },
+    {
+      "channel_id": 4,
+      "server_id": 4,
+      "messages": 5287
+    },
+    {
+      "channel_id": 5,
+      "server_id": 5,
+      "messages": 3874
+    },
+    {
+      "channel_id": 6,
+      "server_id": 6,
+      "messages": 3158
+    },
+    {
+      "channel_id": 7,
+      "server_id": 7,
+      "messages": 2653
+    },
+    {
+      "channel_id": 8,
+      "server_id": 8,
+      "messages": 2408
+    },
+    {
+      "channel_id": 9,
+      "server_id": 9,
+      "messages": 2022
+    },
+    {
+      "channel_id": 10,
+      "server_id": 10,
+      "messages": 1793
+    },
+    {
+      "channel_id": 11,
+      "server_id": 1,
+      "messages": 1610
+    },
+    {
+      "channel_id": 12,
+      "server_id": 2,
+      "messages": 1432
+    },
+    {
+      "channel_id": 13,
+      "server_id": 3,
+      "messages": 1256
+    },
+    {
+      "channel_id": 14,
+      "server_id": 4,
+      "messages": 1172
+    },
+    {
+      "channel_id": 15,
+      "server_id": 5,
+      "messages": 1068
+    },
+    {
+      "channel_id": 16,
+      "server_id": 6,
+      "messages": 993
+    },
+    {
+      "channel_id": 17,
+      "server_id": 7,
+      "messages": 925
+    },
+    {
+      "channel_id": 18,
+      "server_id": 8,
+      "messages": 890
+    },
+    {
+      "channel_id": 19,
+      "server_id": 9,
+      "messages": 806
+    },
+    {
+      "channel_id": 21,
+      "server_id": 1,
+      "messages": 765
+    },
+    {
+      "channel_id": 20,
+      "server_id": 10,
+      "messages": 712
+    },
+    {
+      "channel_id": 23,
+      "server_id": 3,
+      "messages": 697
+    },
+    {
+      "channel_id": 22,
+      "server_id": 2,
+      "messages": 655
+    },
+    {
+      "channel_id": 25,
+      "server_id": 5,
+      "messages": 595
+    },
+    {
+      "channel_id": 26,
+      "server_id": 6,
+      "messages": 565
+    },
+    {
+      "channel_id": 27,
+      "server_id": 7,
+      "messages": 559
+    },
+    {
+      "channel_id": 24,
+      "server_id": 4,
+      "messages": 535
+    },
+    {
+      "channel_id": 29,
+      "server_id": 9,
+      "messages": 497
+    },
+    {
+      "channel_id": 30,
+      "server_id": 10,
+      "messages": 475
+    },
+    {
+      "channel_id": 28,
+      "server_id": 8,
+      "messages": 464
+    },
+    {
+      "channel_id": 31,
+      "server_id": 1,
+      "messages": 442
+    },
+    {
+      "channel_id": 34,
+      "server_id": 4,
+      "messages": 442
+    },
+    {
+      "channel_id": 32,
+      "server_id": 2,
+      "messages": 441
+    },
+    {
+      "channel_id": 33,
+      "server_id": 3,
+      "messages": 432
+    },
+    {
+      "channel_id": 36,
+      "server_id": 6,
+      "messages": 422
+    },
+    {
+      "channel_id": 35,
+      "server_id": 5,
+      "messages": 379
+    },
+    {
+      "channel_id": 40,
+      "server_id": 10,
+      "messages": 359
+    },
+    {
+      "channel_id": 37,
+      "server_id": 7,
+      "messages": 350
+    },
+    {
+      "channel_id": 38,
+      "server_id": 8,
+      "messages": 314
+    },
+    {
+      "channel_id": 39,
+      "server_id": 9,
+      "messages": 314
+    },
+    {
+      "channel_id": 42,
+      "server_id": 2,
+      "messages": 295
+    },
+    {
+      "channel_id": 46,
+      "server_id": 6,
+      "messages": 290
+    },
+    {
+      "channel_id": 43,
+      "server_id": 3,
+      "messages": 289
+    },
+    {
+      "channel_id": 41,
+      "server_id": 1,
+      "messages": 285
+    },
+    {
+      "channel_id": 50,
+      "server_id": 10,
+      "messages": 285
+    },
+    {
+      "channel_id": 44,
+      "server_id": 4,
+      "messages": 272
+    },
+    {
+      "channel_id": 45,
+      "server_id": 5,
+      "messages": 271
+    },
+    {
+      "channel_id": 52,
+      "server_id": 2,
+      "messages": 269
+    },
+    {
+      "channel_id": 48,
+      "server_id": 8,
+      "messages": 265
+    },
+    {
+      "channel_id": 54,
+      "server_id": 4,
+      "messages": 255
+    },
+    {
+      "channel_id": 51,
+      "server_id": 1,
+      "messages": 249
+    },
+    {
+      "channel_id": 47,
+      "server_id": 7,
+      "messages": 248
+    },
+    {
+      "channel_id": 53,
+      "server_id": 3,
+      "messages": 233
+    },
+    {
+      "channel_id": 55,
+      "server_id": 5,
+      "messages": 230
+    },
+    {
+      "channel_id": 57,
+      "server_id": 7,
+      "messages": 221
+    },
+    {
+      "channel_id": 65,
+      "server_id": 5,
+      "messages": 221
+    },
+    {
+      "channel_id": 56,
+      "server_id": 6,
+      "messages": 218
+    },
+    {
+      "channel_id": 58,
+      "server_id": 8,
+      "messages": 216
+    },
+    {
+      "channel_id": 60,
+      "server_id": 10,
+      "messages": 215
+    },
+    {
+      "channel_id": 59,
+      "server_id": 9,
+      "messages": 214
+    },
+    {
+      "channel_id": 68,
+      "server_id": 8,
+      "messages": 212
+    },
+    {
+      "channel_id": 49,
+      "server_id": 9,
+      "messages": 211
+    },
+    {
+      "channel_id": 66,
+      "server_id": 6,
+      "messages": 202
+    },
+    {
+      "channel_id": 62,
+      "server_id": 2,
+      "messages": 192
+    },
+    {
+      "channel_id": 61,
+      "server_id": 1,
+      "messages": 190
+    },
+    {
+      "channel_id": 64,
+      "server_id": 4,
+      "messages": 183
+    },
+    {
+      "channel_id": 63,
+      "server_id": 3,
+      "messages": 181
+    },
+    {
+      "channel_id": 79,
+      "server_id": 9,
+      "messages": 173
+    },
+    {
+      "channel_id": 67,
+      "server_id": 7,
+      "messages": 166
+    },
+    {
+      "channel_id": 69,
+      "server_id": 9,
+      "messages": 165
+    },
+    {
+      "channel_id": 71,
+      "server_id": 1,
+      "messages": 165
+    },
+    {
+      "channel_id": 76,
+      "server_id": 6,
+      "messages": 165
+    },
+    {
+      "channel_id": 74,
+      "server_id": 4,
+      "messages": 163
+    },
+    {
+      "channel_id": 70,
+      "server_id": 10,
+      "messages": 162
+    },
+    {
+      "channel_id": 81,
+      "server_id": 1,
+      "messages": 160
+    },
+    {
+      "channel_id": 73,
+      "server_id": 3,
+      "messages": 154
+    },
+    {
+      "channel_id": 72,
+      "server_id": 2,
+      "messages": 153
+    },
+    {
+      "channel_id": 75,
+      "server_id": 5,
+      "messages": 153
+    },
+    {
+      "channel_id": 78,
+      "server_id": 8,
+      "messages": 146
+    },
+    {
+      "channel_id": 80,
+      "server_id": 10,
+      "messages": 143
+    },
+    {
+      "channel_id": 77,
+      "server_id": 7,
+      "messages": 141
+    },
+    {
+      "channel_id": 84,
+      "server_id": 4,
+      "messages": 137
+    },
+    {
+      "channel_id": 83,
+      "server_id": 3,
+      "messages": 136
+    },
+    {
+      "channel_id": 86,
+      "server_id": 6,
+      "messages": 133
+    },
+    {
+      "channel_id": 89,
+      "server_id": 9,
+      "messages": 132
+    },
+    {
+      "channel_id": 87,
+      "server_id": 7,
+      "messages": 131
+    },
+    {
+      "channel_id": 82,
+      "server_id": 2,
+      "messages": 126
+    },
+    {
+      "channel_id": 100,
+      "server_id": 10,
+      "messages": 124
+    },
+    {
+      "channel_id": 90,
+      "server_id": 10,
+      "messages": 119
+    },
+    {
+      "channel_id": 91,
+      "server_id": 1,
+      "messages": 118
+    },
+    {
+      "channel_id": 93,
+      "server_id": 3,
+      "messages": 118
+    },
+    {
+      "channel_id": 96,
+      "server_id": 6,
+      "messages": 116
+    },
+    {
+      "channel_id": 92,
+      "server_id": 2,
+      "messages": 115
+    },
+    {
+      "channel_id": 97,
+      "server_id": 7,
+      "messages": 115
+    },
+    {
+      "channel_id": 99,
+      "server_id": 9,
+      "messages": 111
+    },
+    {
+      "channel_id": 88,
+      "server_id": 8,
+      "messages": 109
+    },
+    {
+      "channel_id": 94,
+      "server_id": 4,
+      "messages": 107
+    },
+    {
+      "channel_id": 98,
+      "server_id": 8,
+      "messages": 106
+    },
+    {
+      "channel_id": 85,
+      "server_id": 5,
+      "messages": 104
+    },
+    {
+      "channel_id": 95,
+      "server_id": 5,
+      "messages": 100
+    }
+  ],
+  "config": {
+    "database": "messaging_bench_100k",
+    "messages": 100000,
+    "seed": 157
+  },
+  "distribution": {
+    "body_bytes": 128,
+    "first_timestamp": "2026-11-01T00:00:00Z",
+    "last_timestamp": "2026-11-01T02:46:39Z",
+    "model": "Zipf",
+    "s": 1.2,
+    "timestamp_model": "10 messages share each simulated second",
+    "v": 1
+  },
+  "generated_message_sha256": "8b2a2e9e1686e095921c291b13d705557eb809399c8f2f76b85a6e37acce7d90",
+  "generator_version": "1",
+  "go_version": "go1.25.14",
+  "operations_sha256": "a20f4263aca97effd2aacdaaf17d82af38039c9163690be10a3be84f319d39fa",
+  "plan_cache_conditions": "initial diagnostic plans after load, validation, and ANALYZE; not cold-cache or repeated benchmark results",
+  "postgresql_settings": {
+    "TimeZone": "UTC",
+    "default_transaction_isolation": "read committed",
+    "effective_cache_size": "4GB",
+    "fsync": "on",
+    "full_page_writes": "on",
+    "max_connections": "100",
+    "shared_buffers": "128MB",
+    "synchronous_commit": "on",
+    "work_mem": "4MB"
+  },
+  "postgresql_version": "PostgreSQL 15.19 (Debian 15.19-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "recorded_at": "2026-12-02T07:01:06.603378764Z",
+  "rows": {
+    "channels": 100,
+    "messages": 100000,
+    "server_memberships": 2000,
+    "servers": 10,
+    "users": 1000
+  },
+  "schema_sha256": "aac1fb906c3a5cecccb43e58afd38bf5800cad47784f399bb65b4f893c762c54",
+  "storage_bytes": {
+    "database": 30563687,
+    "messages_heap": 19988480,
+    "messages_indexes": 2260992
+  },
+  "validation": "passed: row counts, owner/author memberships, 128-byte bodies, seven indexes; foreign keys enforced during COPY"
+}

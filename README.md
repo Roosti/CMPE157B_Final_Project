@@ -5,8 +5,8 @@ query optimization, and transaction concurrency. Stack: Go, pgx v5,
 `net/http`, and PostgreSQL 15 through Docker Compose.
 
 **Status:** SQL schema/functions/view and the six-endpoint Go HTTP API are implemented
-with correctness tests. Data generation and experiments are pending; no benchmark
-results yet.
+with correctness tests. A deterministic data generator is available; formal
+performance experiments are pending.
 
 ## Database design
 
@@ -65,6 +65,16 @@ preserves database files. SQL scripts are mounted read-only at `/sql`.
 
 ## Planned experiments
 
+Generate isolated benchmark databases with 100,000 and 1,000,000 messages:
+
+```sh
+docker compose --profile data run --rm --build seed -database messaging_bench_100k -messages 100000 -seed 157
+docker compose --profile data run --rm --build seed -database messaging_bench_1m -messages 1000000 -seed 157
+```
+
+Existing database names are refused. See [experiments/README.md](experiments/README.md)
+for the data model, validation, saved manifests/plans, and output capture.
+
 Use reproducible datasets of 100,000 and 1,000,000 messages with skewed channel
 activity. Keep data and settings comparable, update planner statistics with
 `ANALYZE`, and document repeated trials and cache conditions.
@@ -96,9 +106,11 @@ from end-to-end Go latency. Save raw measurements, query plans, and graphs.
 - [sql/operations.sql](sql/operations.sql): `create_server`, `send_message`, and `message_details`.
 - [sql/schema_test.sql](sql/schema_test.sql): Isolated SQL correctness checks.
 - [cmd/server](cmd/server): Go HTTP handlers, startup, and tests.
+- [cmd/seed](cmd/seed): Streaming synthetic data loader and validation.
+- [experiments](experiments): Dataset documentation and initial baseline manifests.
 - [docs/backend.md](docs/backend.md): API usage and backend decisions.
 - [docs/database-design.md](docs/database-design.md): Schema rationale and business rules.
 
-Next: data generation and experiments. Use the functions for server
+Next: controlled performance experiments. Use the functions for server
 creation and message insertion; direct table writes can bypass membership rules.
 Owner departure, ownership transfer, and a frontend are outside scope.
