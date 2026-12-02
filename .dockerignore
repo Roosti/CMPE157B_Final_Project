@@ -1,0 +1,8 @@
+.git
+.agents
+.codex
+.aws
+*.pdf
+AGENTS.md
+docs
+experiments

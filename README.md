@@ -1,12 +1,12 @@
 # Messaging Database System
 
 A DB 157B project using a Discord-inspired messaging backend to evaluate indexing,
-query optimization, and transaction concurrency. Planned stack: Go, pgx v5,
+query optimization, and transaction concurrency. Stack: Go, pgx v5,
 `net/http`, and PostgreSQL 15 through Docker Compose.
 
-**Status:** Five-table schema, server/message functions, a message-details view,
-and SQL correctness checks implemented. Go backend, data generator, and experiments
-are pending; no benchmark results yet.
+**Status:** SQL schema/functions/view and the six-endpoint Go HTTP API are implemented
+with correctness tests. Data generation and experiments are pending; no benchmark
+results yet.
 
 ## Database design
 
@@ -17,8 +17,9 @@ constraints, and 3NF explanation; [SVG diagram](docs/erd.svg) for the vector ver
 
 ## Setup
 
-Requires Docker Engine, Docker Compose v2 or newer, and an available local port
-5432. Run from the repository root; no host PostgreSQL installation is needed.
+Requires Docker Engine, Docker Compose v2 or newer, and available local ports
+5432 and 8080. Run from the repository root; no host Go or PostgreSQL installation
+is needed.
 
 ```sh
 # Start PostgreSQL and wait until ready.
@@ -32,16 +33,25 @@ docker compose exec -T db psql -X -U messaging -d messaging -v ON_ERROR_STOP=1 -
 
 # Run correctness checks; safe to repeat.
 docker compose exec -T db psql -X -U messaging -d messaging -f /sql/schema_test.sql
+
+# Build and start the HTTP API at http://localhost:8080.
+docker compose up -d --build api
+
+# Run Go unit and PostgreSQL integration tests in an isolated schema.
+docker compose --profile test run --rm --build test
 ```
 
 Schema creation is explicit and atomic; rerunning it against existing tables fails.
-Tests cover constraints, ordering, membership checks, atomic server creation, caller
-rollback, and the view in a separate schema. All test data rolls back; application
-tables are untouched.
+SQL checks roll back their test schema; Go integration tests remove a separate
+schema afterward. Both leave application data untouched.
 
 Connection: `localhost:5432`, database/user `messaging`, password `messaging_dev`.
 These are public local-demo credentials for synthetic data; never reuse them for
 deployment. The published port binds to `127.0.0.1`.
+
+See [docs/backend.md](docs/backend.md) for endpoints, curl examples, pagination,
+testing, and architectural decisions. The API checks supplied IDs and membership;
+it does not authenticate callers.
 
 To inspect tables:
 
@@ -85,8 +95,10 @@ from end-to-end Go latency. Save raw measurements, query plans, and graphs.
 - [sql/schema.sql](sql/schema.sql): Five tables, generated IDs, defaults, and constraints.
 - [sql/operations.sql](sql/operations.sql): `create_server`, `send_message`, and `message_details`.
 - [sql/schema_test.sql](sql/schema_test.sql): Isolated SQL correctness checks.
+- [cmd/server](cmd/server): Go HTTP handlers, startup, and tests.
+- [docs/backend.md](docs/backend.md): API usage and backend decisions.
 - [docs/database-design.md](docs/database-design.md): Schema rationale and business rules.
 
-Next: Go backend, data generation, and experiments. Use the functions for server
+Next: data generation and experiments. Use the functions for server
 creation and message insertion; direct table writes can bypass membership rules.
 Owner departure, ownership transfer, and a frontend are outside scope.
