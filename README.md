@@ -5,8 +5,8 @@ query optimization, and transaction concurrency. Stack: Go, pgx v5,
 `net/http`, and PostgreSQL 15 through Docker Compose.
 
 **Status:** SQL schema/functions/view and the six-endpoint Go HTTP API are implemented
-with correctness tests. Synthetic datasets and the controlled indexing study are
-complete; pagination and isolation/concurrency studies are next.
+with correctness tests. Synthetic datasets, indexing, and pagination studies are
+complete; isolation/concurrency is next.
 
 ## Database design
 
@@ -96,8 +96,13 @@ measurements, write/storage costs, graphs, and reproduction commands.
 | Experiment | Comparison | Evidence |
 |---|---|---|
 | Indexing (measured) | Baseline versus `(channel_id)` versus `(channel_id, created_at DESC, message_id DESC)`, testing added indexes separately. | [Results and graphs](experiments/indexing/README.md). |
-| Pagination | OFFSET versus keyset pagination at equivalent shallow and deep positions, using the same history index. | Matching results, execution plans, and latency across channel sizes. |
+| Pagination (measured) | OFFSET versus keyset at equivalent depths using the same history index. | [Results and graphs](experiments/pagination/README.md): 20,400 queries with matching results. |
 | Concurrency | READ COMMITTED, REPEATABLE READ, and SERIALIZABLE snapshot visibility; message inserts with 1, 4, 8, and 16 workers. | Visibility of concurrent commits, committed transactions/second, latency, failures/retries, and final row counts. |
+
+In the million-message hot channel, skipping 100,000 rows took **19.933 ms with
+OFFSET versus 0.351 ms with keyset**; first-page means were both 0.211 ms. These
+are warmed client-query timings with cursor setup excluded. Keyset assumes the
+previous page's cursor, rather than providing arbitrary page-number jumps.
 
 The baseline retains seven indexes created by primary keys and unique constraints;
 foreign keys do not automatically index referencing columns. Experimental indexes
@@ -121,11 +126,11 @@ from end-to-end Go latency. Save raw measurements, query plans, and graphs.
 - [sql/schema_test.sql](sql/schema_test.sql): Isolated SQL correctness checks.
 - [cmd/server](cmd/server): Go HTTP handlers, startup, and tests.
 - [cmd/seed](cmd/seed): Streaming synthetic data loader and validation.
-- [cmd/benchmark](cmd/benchmark): Controlled indexing runner and tests.
-- [experiments](experiments): Datasets, indexing measurements, and report figures.
+- [cmd/benchmark](cmd/benchmark): Indexing/pagination runners and tests.
+- [experiments](experiments): Datasets, measurements, and report figures.
 - [docs/backend.md](docs/backend.md): API usage and backend decisions.
 - [docs/database-design.md](docs/database-design.md): Schema rationale and business rules.
 
-Next: pagination and isolation/concurrency experiments. Use the functions for server
+Next: isolation/concurrency experiments. Use the functions for server
 creation and message insertion; direct table writes can bypass membership rules.
 Owner departure, ownership transfer, and a frontend are outside scope.

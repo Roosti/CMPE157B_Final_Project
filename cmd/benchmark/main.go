@@ -19,6 +19,7 @@ import (
 )
 
 type options struct {
+	Experiment  string `json:"experiment,omitempty"`
 	Run         string `json:"run"`
 	Rounds      int    `json:"rounds"`
 	Trials      int    `json:"read_trials"`
@@ -28,6 +29,9 @@ type options struct {
 }
 
 func (o options) validate() error {
+	if o.Experiment != "" && o.Experiment != "indexing" && o.Experiment != "pagination" {
+		return errors.New("experiment must be indexing or pagination")
+	}
 	if !regexp.MustCompile(`^[a-z][a-z0-9_]{0,19}$`).MatchString(o.Run) {
 		return errors.New("run must be 1-20 lowercase letters/digits/underscores, starting with a letter")
 	}
@@ -41,6 +45,7 @@ func (o options) validate() error {
 func main() {
 	log.SetFlags(0)
 	o := options{}
+	flag.StringVar(&o.Experiment, "experiment", "indexing", "indexing or pagination")
 	flag.StringVar(&o.Run, "run", "", "required run label")
 	flag.IntVar(&o.Rounds, "rounds", 3, "rounds; three rotates each configuration through every position")
 	flag.IntVar(&o.Trials, "trials", 100, "measured reads per workload per round")
@@ -93,6 +98,9 @@ func run(ctx context.Context, dsn string, sources []string, o options, output *j
 			return errors.New("sources must be distinct messaging_bench_* database names")
 		}
 		seen[source] = true
+	}
+	if o.Experiment == "pagination" {
+		return runPagination(ctx, dsn, sources, o, output)
 	}
 	admin, err := connect(ctx, dsn, "postgres")
 	if err != nil {

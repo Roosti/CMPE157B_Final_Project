@@ -1,0 +1,82 @@
+{
+  "parent_commit": "ab2724faad6948e34844f08c0566c05e36f54155",
+  "kernel": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+  "cpu": "AMD Ryzen 5 PRO 4650U with Radeon Graphics",
+  "docker": {
+    "version": "29.10.1",
+    "cpus": 12,
+    "memory_bytes": 16087453696
+  },
+  "database_container": {
+    "image": "sha256:9b1d34adbce1dd07ee6e94b4a2cf698884b89bd44a6c9c12f5da8f3acbfe4957",
+    "memory_limit_bytes": 0,
+    "nano_cpus": 0,
+    "cpuset": ""
+  },
+  "source_sha256": {
+    "cmd/benchmark/indexing.go": "c9e63270adc6266b3c3b664ecd5e20604fc42e9c825104c03840c06401340ae2",
+    "cmd/benchmark/indexing_test.go": "e8432ec36634c47ff91dfa00144bd7a9fbb3df2606f7172c529a94872078d429",
+    "cmd/benchmark/main.go": "81aae98f1a5b6fa65b6998a57e3f84ff5cf026af8d3a04aded54a4fea2b843c1",
+    "cmd/benchmark/pagination.go": "5770b9228512c9482e82eb8ad61a274ac841192ef67684911cdce73243f004df",
+    "cmd/benchmark/pagination_test.go": "4f7771b557f1deeda19e8034da0b1ced4c9c93cb6de0a7deb52be68821cf9f7d",
+    "cmd/benchmark/workload.go": "8a121bcb303c08ba97bf1eff9f1f4d374f2e745f5119021419dc424d3cef566c"
+  },
+  "before": {
+    "messaging": {
+      "users": 0,
+      "servers": 0,
+      "memberships": 0,
+      "channels": 0,
+      "messages": 0,
+      "indexes": 7
+    },
+    "messaging_bench_100k": {
+      "users": 1000,
+      "servers": 10,
+      "memberships": 2000,
+      "channels": 100,
+      "messages": 100000,
+      "indexes": 7
+    },
+    "messaging_bench_1m": {
+      "users": 1000,
+      "servers": 10,
+      "memberships": 2000,
+      "channels": 100,
+      "messages": 1000000,
+      "indexes": 7
+    }
+  },
+  "after": {
+    "messaging": {
+      "users": 0,
+      "servers": 0,
+      "memberships": 0,
+      "channels": 0,
+      "messages": 0,
+      "indexes": 7
+    },
+    "messaging_bench_100k": {
+      "users": 1000,
+      "servers": 10,
+      "memberships": 2000,
+      "channels": 100,
+      "messages": 100000,
+      "indexes": 7
+    },
+    "messaging_bench_1m": {
+      "users": 1000,
+      "servers": 10,
+      "memberships": 2000,
+      "channels": 100,
+      "messages": 1000000,
+      "indexes": 7
+    }
+  },
+  "reference_counts_unchanged": true,
+  "temporary_run_clones_remaining": [],
+  "stored_prefix_sha256_after": {
+    "messaging_bench_100k": "20b56d6cb3b25a9468f0587348e9056c0bc6ea88a10185b98c4aad22f326f1fb",
+    "messaging_bench_1m": "20b56d6cb3b25a9468f0587348e9056c0bc6ea88a10185b98c4aad22f326f1fb"
+  }
+}

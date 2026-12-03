@@ -83,6 +83,8 @@ or repeated performance results. Indexing comparisons, latency distributions,
 throughput measurements, and graphs require separate controlled experiments.
 The completed [indexing study](indexing/README.md) provides those measurements for
 the three index configurations; it does not replace these original seed manifests.
+The [pagination study](pagination/README.md) compares equivalent OFFSET/keyset
+pages with the history index held fixed, using the same reference datasets.
 
 Reference manifests for this milestone are stored in `experiments/datasets/`.
 The message rows remain in the local PostgreSQL volume and are reproduced from

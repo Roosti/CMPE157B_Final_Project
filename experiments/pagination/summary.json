@@ -1,0 +1,3012 @@
+{
+  "run": {
+    "cache_conditions": "repeated reads after preparation and per-pair warmup; OS cache not flushed; not cold-cache",
+    "client_cpus": 12,
+    "clone_strategy": "FILE_COPY; fresh clone per dataset/round; only history index added; no writes",
+    "experiment": "pagination",
+    "format_version": 1,
+    "go_version": "go1.25.14",
+    "goarch": "amd64",
+    "goos": "linux",
+    "latency_scope": "one Go connection through fully consumed results; excludes HTTP, reference preparation and cursor lookup",
+    "options": {
+      "experiment": "pagination",
+      "run": "pagination_v1",
+      "rounds": 3,
+      "read_trials": 100,
+      "read_warmup_per_workload": 10,
+      "write_trials": 1000,
+      "write_warmup": 100
+    },
+    "order": "channel/depth order reversed on alternate rounds; method order alternates every paired trial",
+    "percentile_method": "nearest rank: sorted[ceil(p*n)-1]",
+    "query_mode": "pgx.QueryExecModeExec (unnamed extended protocol, text results)",
+    "sources": [
+      "messaging_bench_100k",
+      "messaging_bench_1m"
+    ],
+    "started_at": "2026-12-03T21:41:19.263951727Z",
+    "type": "run"
+  },
+  "matplotlib_version": "3.11.2",
+  "groups": [
+    {
+      "dataset": "messaging_bench_100k",
+      "messages": 100000,
+      "role": "hot",
+      "channel_id": 1,
+      "channel_messages": 27826,
+      "depth_rows_skipped": 0,
+      "page_number": 1,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.24709894,
+          "p50_ms": 0.231837,
+          "p95_ms": 0.405354,
+          "round_means_ms": [
+            0.17350501999999998,
+            0.2875418599999999,
+            0.28024994
+          ],
+          "round_p95_ms": [
+            0.232297,
+            0.444276,
+            0.499942
+          ],
+          "explain_execution_ms": [
+            0.021,
+            0.025,
+            0.03
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            9,
+            9,
+            9
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.24255870333333332,
+          "p50_ms": 0.228991,
+          "p95_ms": 0.394924,
+          "round_means_ms": [
+            0.16890178,
+            0.28390440999999994,
+            0.27486992
+          ],
+          "round_p95_ms": [
+            0.236716,
+            0.40884,
+            0.395284
+          ],
+          "explain_execution_ms": [
+            0.02,
+            0.024,
+            0.03
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            9,
+            9,
+            9
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0,
+        0,
+        0
+      ],
+      "offset_over_keyset_mean_ratio": 1.0187180942356346
+    },
+    {
+      "dataset": "messaging_bench_100k",
+      "messages": 100000,
+      "role": "hot",
+      "channel_id": 1,
+      "channel_messages": 27826,
+      "depth_rows_skipped": 50,
+      "page_number": 2,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.2812360933333333,
+          "p50_ms": 0.245583,
+          "p95_ms": 0.564413,
+          "round_means_ms": [
+            0.19672667,
+            0.33730907000000016,
+            0.30967254
+          ],
+          "round_p95_ms": [
+            0.302039,
+            0.567649,
+            0.650115
+          ],
+          "explain_execution_ms": [
+            0.029,
+            0.098,
+            0.033
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            13,
+            13,
+            13
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.30153871666666665,
+          "p50_ms": 0.271782,
+          "p95_ms": 0.61607,
+          "round_means_ms": [
+            0.2099936,
+            0.3608427600000001,
+            0.33377979
+          ],
+          "round_p95_ms": [
+            0.300997,
+            0.602164,
+            0.678809
+          ],
+          "explain_execution_ms": [
+            0.024,
+            0.045,
+            0.025
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            8,
+            8,
+            8
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0.347174,
+        0.344209,
+        1.313834
+      ],
+      "offset_over_keyset_mean_ratio": 0.9326699285658343
+    },
+    {
+      "dataset": "messaging_bench_100k",
+      "messages": 100000,
+      "role": "hot",
+      "channel_id": 1,
+      "channel_messages": 27826,
+      "depth_rows_skipped": 500,
+      "page_number": 11,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.31614635333333335,
+          "p50_ms": 0.284837,
+          "p95_ms": 0.486707,
+          "round_means_ms": [
+            0.27287763000000004,
+            0.36085030999999984,
+            0.31471112000000007
+          ],
+          "round_p95_ms": [
+            0.358255,
+            0.590743,
+            0.477449
+          ],
+          "explain_execution_ms": [
+            0.097,
+            0.147,
+            0.222
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            55,
+            55,
+            55
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.2639275566666667,
+          "p50_ms": 0.238299,
+          "p95_ms": 0.383292,
+          "round_means_ms": [
+            0.23522193999999988,
+            0.29432711000000006,
+            0.2622336200000001
+          ],
+          "round_p95_ms": [
+            0.323409,
+            0.401626,
+            0.376138
+          ],
+          "explain_execution_ms": [
+            0.03,
+            0.036,
+            0.044
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            8,
+            8,
+            8
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0.243418,
+        0.189748,
+        0.497607
+      ],
+      "offset_over_keyset_mean_ratio": 1.197852764319785
+    },
+    {
+      "dataset": "messaging_bench_100k",
+      "messages": 100000,
+      "role": "hot",
+      "channel_id": 1,
+      "channel_messages": 27826,
+      "depth_rows_skipped": 5000,
+      "page_number": 101,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 1.2387966233333334,
+          "p50_ms": 1.023428,
+          "p95_ms": 2.268032,
+          "round_means_ms": [
+            1.0248866500000002,
+            1.5742304899999993,
+            1.11727273
+          ],
+          "round_p95_ms": [
+            1.495867,
+            3.453133,
+            1.907793
+          ],
+          "explain_execution_ms": [
+            0.971,
+            1.559,
+            1.023
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            471,
+            471,
+            471
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.3097783533333333,
+          "p50_ms": 0.251093,
+          "p95_ms": 0.67966,
+          "round_means_ms": [
+            0.25714275000000003,
+            0.40189570999999996,
+            0.27029660000000005
+          ],
+          "round_p95_ms": [
+            0.38204,
+            1.05678,
+            0.473672
+          ],
+          "explain_execution_ms": [
+            0.026,
+            0.051,
+            0.031
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            9,
+            9,
+            9
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0.610349,
+        0.550898,
+        0.976158
+      ],
+      "offset_over_keyset_mean_ratio": 3.9989773656015952
+    },
+    {
+      "dataset": "messaging_bench_100k",
+      "messages": 100000,
+      "role": "hot",
+      "channel_id": 1,
+      "channel_messages": 27826,
+      "depth_rows_skipped": 13900,
+      "page_number": 279,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 3.10072587,
+          "p50_ms": 2.981726,
+          "p95_ms": 3.925172,
+          "round_means_ms": [
+            2.9141857600000005,
+            3.2734846599999994,
+            3.1145071900000003
+          ],
+          "round_p95_ms": [
+            3.4835,
+            4.006305,
+            4.15233
+          ],
+          "explain_execution_ms": [
+            3.286,
+            4.299,
+            3.334
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            1287,
+            1287,
+            1287
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.38266011666666666,
+          "p50_ms": 0.36606,
+          "p95_ms": 0.584019,
+          "round_means_ms": [
+            0.35745743,
+            0.41800899999999996,
+            0.37251392000000005
+          ],
+          "round_p95_ms": [
+            0.503297,
+            0.68993,
+            0.551067
+          ],
+          "explain_execution_ms": [
+            0.032,
+            0.048,
+            0.035
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            8,
+            8,
+            8
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        1.353659,
+        1.436074,
+        1.926137
+      ],
+      "offset_over_keyset_mean_ratio": 8.103080867194286
+    },
+    {
+      "dataset": "messaging_bench_100k",
+      "messages": 100000,
+      "role": "hot",
+      "channel_id": 1,
+      "channel_messages": 27826,
+      "depth_rows_skipped": 25000,
+      "page_number": 501,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 20.681553303333335,
+          "p50_ms": 19.667169,
+          "p95_ms": 26.308616,
+          "round_means_ms": [
+            20.39645578,
+            21.042081890000006,
+            20.606122240000005
+          ],
+          "round_p95_ms": [
+            24.999349,
+            26.588092,
+            26.310761
+          ],
+          "explain_execution_ms": [
+            19.573,
+            21.008,
+            20.255
+          ],
+          "plan_nodes": [
+            "Gather Merge",
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "root_shared_hits": [
+            2484,
+            2484,
+            2484
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.5132429433333333,
+          "p50_ms": 0.511614,
+          "p95_ms": 0.798785,
+          "round_means_ms": [
+            0.49549738000000004,
+            0.5261509399999998,
+            0.5180805099999999
+          ],
+          "round_p95_ms": [
+            0.767886,
+            0.815335,
+            0.801619
+          ],
+          "explain_execution_ms": [
+            0.048,
+            0.084,
+            0.093
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            8,
+            8,
+            8
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        2.261559,
+        2.597311,
+        2.52722
+      ],
+      "offset_over_keyset_mean_ratio": 40.29583566997314
+    },
+    {
+      "dataset": "messaging_bench_100k",
+      "messages": 100000,
+      "role": "hot",
+      "channel_id": 1,
+      "channel_messages": 27826,
+      "depth_rows_skipped": 27750,
+      "page_number": 556,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 21.444353633333332,
+          "p50_ms": 20.471824,
+          "p95_ms": 28.084401,
+          "round_means_ms": [
+            21.244280489999998,
+            20.368164520000004,
+            22.72061589000001
+          ],
+          "round_p95_ms": [
+            25.256213,
+            25.293444,
+            30.169558
+          ],
+          "explain_execution_ms": [
+            24.878,
+            22.519,
+            23.142
+          ],
+          "plan_nodes": [
+            "Gather Merge",
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "root_shared_hits": [
+            2484,
+            2484,
+            2484
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.49927114666666667,
+          "p50_ms": 0.469725,
+          "p95_ms": 0.807841,
+          "round_means_ms": [
+            0.5015116699999997,
+            0.49111714999999995,
+            0.5051846200000001
+          ],
+          "round_p95_ms": [
+            0.800247,
+            0.788455,
+            0.832408
+          ],
+          "explain_execution_ms": [
+            0.089,
+            0.052,
+            0.048
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            8,
+            8,
+            8
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        2.486422,
+        2.754568,
+        3.195478
+      ],
+      "offset_over_keyset_mean_ratio": 42.95131768880375
+    },
+    {
+      "dataset": "messaging_bench_100k",
+      "messages": 100000,
+      "role": "median",
+      "channel_id": 51,
+      "channel_messages": 249,
+      "depth_rows_skipped": 0,
+      "page_number": 1,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.2576318833333333,
+          "p50_ms": 0.225585,
+          "p95_ms": 0.401306,
+          "round_means_ms": [
+            0.24522169000000008,
+            0.29351496,
+            0.2341589999999999
+          ],
+          "round_p95_ms": [
+            0.337465,
+            0.539877,
+            0.259929
+          ],
+          "explain_execution_ms": [
+            0.033,
+            0.039,
+            0.026
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            52,
+            52,
+            52
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.24479990333333335,
+          "p50_ms": 0.226316,
+          "p95_ms": 0.373643,
+          "round_means_ms": [
+            0.23352542000000004,
+            0.27553391,
+            0.22534038000000003
+          ],
+          "round_p95_ms": [
+            0.33434,
+            0.429389,
+            0.282292
+          ],
+          "explain_execution_ms": [
+            0.032,
+            0.033,
+            0.028
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            52,
+            52,
+            52
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0,
+        0,
+        0
+      ],
+      "offset_over_keyset_mean_ratio": 1.0524182396531718
+    },
+    {
+      "dataset": "messaging_bench_100k",
+      "messages": 100000,
+      "role": "median",
+      "channel_id": 51,
+      "channel_messages": 249,
+      "depth_rows_skipped": 50,
+      "page_number": 2,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.2188315,
+          "p50_ms": 0.190308,
+          "p95_ms": 0.373453,
+          "round_means_ms": [
+            0.21969126000000005,
+            0.19000729999999993,
+            0.24679594
+          ],
+          "round_p95_ms": [
+            0.350199,
+            0.243999,
+            0.417266
+          ],
+          "explain_execution_ms": [
+            0.041,
+            0.11,
+            0.052
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            100,
+            100,
+            100
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.22111711333333334,
+          "p50_ms": 0.192993,
+          "p95_ms": 0.35568,
+          "round_means_ms": [
+            0.2176390000000001,
+            0.19152438000000005,
+            0.25418795999999994
+          ],
+          "round_p95_ms": [
+            0.32931,
+            0.246915,
+            0.442934
+          ],
+          "explain_execution_ms": [
+            0.028,
+            0.078,
+            0.038
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            51,
+            51,
+            51
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0.231746,
+        0.20713,
+        0.224743
+      ],
+      "offset_over_keyset_mean_ratio": 0.9896633358726614
+    },
+    {
+      "dataset": "messaging_bench_100k",
+      "messages": 100000,
+      "role": "median",
+      "channel_id": 51,
+      "channel_messages": 249,
+      "depth_rows_skipped": 100,
+      "page_number": 3,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.2737790333333333,
+          "p50_ms": 0.236646,
+          "p95_ms": 0.502977,
+          "round_means_ms": [
+            0.28821725,
+            0.26315129,
+            0.2699685599999999
+          ],
+          "round_p95_ms": [
+            0.60006,
+            0.411985,
+            0.339269
+          ],
+          "explain_execution_ms": [
+            0.1,
+            0.072,
+            0.056
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            149,
+            149,
+            149
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.25140004,
+          "p50_ms": 0.221808,
+          "p95_ms": 0.425712,
+          "round_means_ms": [
+            0.24791837000000005,
+            0.25107339,
+            0.25520835999999997
+          ],
+          "round_p95_ms": [
+            0.4567,
+            0.425712,
+            0.327948
+          ],
+          "explain_execution_ms": [
+            0.049,
+            0.034,
+            0.03
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            52,
+            52,
+            52
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0.246384,
+        0.15975,
+        0.215506
+      ],
+      "offset_over_keyset_mean_ratio": 1.089017461307219
+    },
+    {
+      "dataset": "messaging_bench_100k",
+      "messages": 100000,
+      "role": "median",
+      "channel_id": 51,
+      "channel_messages": 249,
+      "depth_rows_skipped": 150,
+      "page_number": 4,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.5208702933333333,
+          "p50_ms": 0.363414,
+          "p95_ms": 1.224355,
+          "round_means_ms": [
+            0.8560588499999998,
+            0.35315481,
+            0.3533972199999998
+          ],
+          "round_p95_ms": [
+            1.389988,
+            0.444988,
+            0.560215
+          ],
+          "explain_execution_ms": [
+            0.263,
+            0.211,
+            0.182
+          ],
+          "plan_nodes": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan [experiment_history_idx]",
+            "Limit",
+            "Sort"
+          ],
+          "root_shared_hits": [
+            243,
+            243,
+            243
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.323923,
+          "p50_ms": 0.229692,
+          "p95_ms": 0.792082,
+          "round_means_ms": [
+            0.5445242499999999,
+            0.22331028000000003,
+            0.20393447000000006
+          ],
+          "round_p95_ms": [
+            0.917678,
+            0.255231,
+            0.297961
+          ],
+          "explain_execution_ms": [
+            0.056,
+            0.034,
+            0.032
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            51,
+            51,
+            51
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0.242858,
+        0.1431,
+        0.273115
+      ],
+      "offset_over_keyset_mean_ratio": 1.6080065118356317
+    },
+    {
+      "dataset": "messaging_bench_100k",
+      "messages": 100000,
+      "role": "quiet",
+      "channel_id": 95,
+      "channel_messages": 100,
+      "depth_rows_skipped": 0,
+      "page_number": 1,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.25225212333333336,
+          "p50_ms": 0.20694,
+          "p95_ms": 0.443525,
+          "round_means_ms": [
+            0.32455440999999996,
+            0.23025921,
+            0.20194274999999998
+          ],
+          "round_p95_ms": [
+            0.81283,
+            0.375547,
+            0.281511
+          ],
+          "explain_execution_ms": [
+            0.037,
+            0.043,
+            0.054
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            53,
+            53,
+            53
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.24449121666666668,
+          "p50_ms": 0.203734,
+          "p95_ms": 0.433727,
+          "round_means_ms": [
+            0.3165927,
+            0.22172062,
+            0.19516033000000008
+          ],
+          "round_p95_ms": [
+            0.540968,
+            0.335282,
+            0.275499
+          ],
+          "explain_execution_ms": [
+            0.035,
+            0.031,
+            0.061
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            53,
+            53,
+            53
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0,
+        0,
+        0
+      ],
+      "offset_over_keyset_mean_ratio": 1.0317430898846878
+    },
+    {
+      "dataset": "messaging_bench_100k",
+      "messages": 100000,
+      "role": "quiet",
+      "channel_id": 95,
+      "channel_messages": 100,
+      "depth_rows_skipped": 50,
+      "page_number": 2,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.2478746,
+          "p50_ms": 0.240082,
+          "p95_ms": 0.336384,
+          "round_means_ms": [
+            0.2565505500000001,
+            0.27233835999999995,
+            0.21473489000000012
+          ],
+          "round_p95_ms": [
+            0.319361,
+            0.384033,
+            0.328348
+          ],
+          "explain_execution_ms": [
+            0.128,
+            0.078,
+            0.087
+          ],
+          "plan_nodes": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan [experiment_history_idx]",
+            "Limit",
+            "Sort"
+          ],
+          "root_shared_hits": [
+            103,
+            103,
+            103
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.23717634666666668,
+          "p50_ms": 0.226597,
+          "p95_ms": 0.316567,
+          "round_means_ms": [
+            0.24237081,
+            0.26002806999999994,
+            0.20913015999999995
+          ],
+          "round_p95_ms": [
+            0.291929,
+            0.32409,
+            0.310795
+          ],
+          "explain_execution_ms": [
+            0.064,
+            0.052,
+            0.049
+          ],
+          "plan_nodes": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan [experiment_history_idx]",
+            "Limit",
+            "Sort"
+          ],
+          "root_shared_hits": [
+            53,
+            53,
+            53
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0.225565,
+        0.192091,
+        0.285738
+      ],
+      "offset_over_keyset_mean_ratio": 1.0451067464512762
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "hot",
+      "channel_id": 1,
+      "channel_messages": 277877,
+      "depth_rows_skipped": 0,
+      "page_number": 1,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.21066689333333333,
+          "p50_ms": 0.199907,
+          "p95_ms": 0.310775,
+          "round_means_ms": [
+            0.19722403999999993,
+            0.22441656,
+            0.21036007999999998
+          ],
+          "round_p95_ms": [
+            0.234822,
+            0.39852,
+            0.289495
+          ],
+          "explain_execution_ms": [
+            0.021,
+            0.023,
+            0.036
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            9,
+            9,
+            9
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.21064832666666666,
+          "p50_ms": 0.198594,
+          "p95_ms": 0.341223,
+          "round_means_ms": [
+            0.1972851200000001,
+            0.22705646999999987,
+            0.20760339000000005
+          ],
+          "round_p95_ms": [
+            0.246244,
+            0.40861,
+            0.262073
+          ],
+          "explain_execution_ms": [
+            0.022,
+            0.022,
+            0.022
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            9,
+            9,
+            9
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0,
+        0,
+        0
+      ],
+      "offset_over_keyset_mean_ratio": 1.000088140584644
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "hot",
+      "channel_id": 1,
+      "channel_messages": 277877,
+      "depth_rows_skipped": 50,
+      "page_number": 2,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.20465591333333333,
+          "p50_ms": 0.192302,
+          "p95_ms": 0.312379,
+          "round_means_ms": [
+            0.20694752000000002,
+            0.20097921000000002,
+            0.20604100999999994
+          ],
+          "round_p95_ms": [
+            0.305766,
+            0.324943,
+            0.287502
+          ],
+          "explain_execution_ms": [
+            0.033,
+            0.029,
+            0.039
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            13,
+            13,
+            13
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.22087533666666667,
+          "p50_ms": 0.204786,
+          "p95_ms": 0.335311,
+          "round_means_ms": [
+            0.22255891999999997,
+            0.219142,
+            0.22092508999999994
+          ],
+          "round_p95_ms": [
+            0.320935,
+            0.343457,
+            0.304193
+          ],
+          "explain_execution_ms": [
+            0.03,
+            0.029,
+            0.036
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            7,
+            7,
+            7
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0.667126,
+        0.450829,
+        0.734915
+      ],
+      "offset_over_keyset_mean_ratio": 0.9265675218514287
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "hot",
+      "channel_id": 1,
+      "channel_messages": 277877,
+      "depth_rows_skipped": 500,
+      "page_number": 11,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.28050964666666667,
+          "p50_ms": 0.250813,
+          "p95_ms": 0.437885,
+          "round_means_ms": [
+            0.24227738000000007,
+            0.28790780999999993,
+            0.31134375000000014
+          ],
+          "round_p95_ms": [
+            0.301137,
+            0.496285,
+            0.494371
+          ],
+          "explain_execution_ms": [
+            0.108,
+            0.108,
+            0.202
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            58,
+            58,
+            58
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.23488938,
+          "p50_ms": 0.208523,
+          "p95_ms": 0.391367,
+          "round_means_ms": [
+            0.19960348000000003,
+            0.23279507,
+            0.2722695900000001
+          ],
+          "round_p95_ms": [
+            0.257024,
+            0.406546,
+            0.462642
+          ],
+          "explain_execution_ms": [
+            0.023,
+            0.027,
+            0.033
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            9,
+            9,
+            9
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0.435751,
+        0.288533,
+        0.424991
+      ],
+      "offset_over_keyset_mean_ratio": 1.194220218328588
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "hot",
+      "channel_id": 1,
+      "channel_messages": 277877,
+      "depth_rows_skipped": 5000,
+      "page_number": 101,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 1.1139943333333333,
+          "p50_ms": 0.968644,
+          "p95_ms": 1.832883,
+          "round_means_ms": [
+            1.1375861600000001,
+            1.0980697200000002,
+            1.1063271200000002
+          ],
+          "round_p95_ms": [
+            1.789811,
+            1.738976,
+            1.930337
+          ],
+          "explain_execution_ms": [
+            1.473,
+            1.097,
+            0.953
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            475,
+            475,
+            475
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.2911097633333333,
+          "p50_ms": 0.25483,
+          "p95_ms": 0.528235,
+          "round_means_ms": [
+            0.31463991999999985,
+            0.27528893000000004,
+            0.2834004399999999
+          ],
+          "round_p95_ms": [
+            0.535549,
+            0.407568,
+            0.526251
+          ],
+          "explain_execution_ms": [
+            0.041,
+            0.03,
+            0.024
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            9,
+            9,
+            9
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0.588879,
+        0.592917,
+        1.26315
+      ],
+      "offset_over_keyset_mean_ratio": 3.826715808420899
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "hot",
+      "channel_id": 1,
+      "channel_messages": 277877,
+      "depth_rows_skipped": 50000,
+      "page_number": 1001,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 10.358780436666667,
+          "p50_ms": 9.838074,
+          "p95_ms": 13.017594,
+          "round_means_ms": [
+            9.582424269999997,
+            10.586546609999997,
+            10.907370429999999
+          ],
+          "round_p95_ms": [
+            10.31673,
+            12.646073,
+            13.550478
+          ],
+          "explain_execution_ms": [
+            12.265,
+            12.962,
+            12.48
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            4652,
+            4652,
+            4652
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.3616657933333333,
+          "p50_ms": 0.345661,
+          "p95_ms": 0.578008,
+          "round_means_ms": [
+            0.3294394100000001,
+            0.37631762000000024,
+            0.37924035000000017
+          ],
+          "round_p95_ms": [
+            0.494551,
+            0.560165,
+            0.682225
+          ],
+          "explain_execution_ms": [
+            0.036,
+            0.104,
+            0.034
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            7,
+            7,
+            7
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        4.403112,
+        4.377165,
+        4.325528
+      ],
+      "offset_over_keyset_mean_ratio": 28.641858388635004
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "hot",
+      "channel_id": 1,
+      "channel_messages": 277877,
+      "depth_rows_skipped": 100000,
+      "page_number": 2001,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 19.9327566,
+          "p50_ms": 19.576049,
+          "p95_ms": 23.221036,
+          "round_means_ms": [
+            18.822936050000006,
+            20.907038500000002,
+            20.068295250000002
+          ],
+          "round_p95_ms": [
+            20.06516,
+            24.463787,
+            23.066876
+          ],
+          "explain_execution_ms": [
+            33.131,
+            28.541,
+            30.381
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            9285,
+            9285,
+            9285
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.35052392666666665,
+          "p50_ms": 0.336595,
+          "p95_ms": 0.531411,
+          "round_means_ms": [
+            0.34958475,
+            0.37335943000000005,
+            0.3286276
+          ],
+          "round_p95_ms": [
+            0.531411,
+            0.541951,
+            0.515021
+          ],
+          "explain_execution_ms": [
+            0.046,
+            0.046,
+            0.042
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            8,
+            8,
+            8
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        8.227906,
+        8.369295,
+        8.655547
+      ],
+      "offset_over_keyset_mean_ratio": 56.86560911704953
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "hot",
+      "channel_id": 1,
+      "channel_messages": 277877,
+      "depth_rows_skipped": 138900,
+      "page_number": 2779,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 28.28295222,
+          "p50_ms": 28.078357,
+          "p95_ms": 31.799376,
+          "round_means_ms": [
+            27.04210709999999,
+            28.50816163,
+            29.298587930000004
+          ],
+          "round_p95_ms": [
+            31.604462,
+            31.452182,
+            32.484859
+          ],
+          "explain_execution_ms": [
+            40.985,
+            36.439,
+            34.924
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            12889,
+            12889,
+            12889
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.39259662,
+          "p50_ms": 0.362072,
+          "p95_ms": 0.666246,
+          "round_means_ms": [
+            0.36003725,
+            0.38649336000000006,
+            0.4312592499999998
+          ],
+          "round_p95_ms": [
+            0.53089,
+            0.629395,
+            0.816999
+          ],
+          "explain_execution_ms": [
+            0.053,
+            0.052,
+            0.036
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            8,
+            8,
+            8
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        11.626928,
+        11.98214,
+        12.625134
+      ],
+      "offset_over_keyset_mean_ratio": 72.04074304052847
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "hot",
+      "channel_id": 1,
+      "channel_messages": 277877,
+      "depth_rows_skipped": 250000,
+      "page_number": 5001,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 159.38308029,
+          "p50_ms": 156.582271,
+          "p95_ms": 185.521278,
+          "round_means_ms": [
+            150.63953294,
+            160.60457376999994,
+            166.90513416000013
+          ],
+          "round_p95_ms": [
+            170.788808,
+            180.956656,
+            194.20189
+          ],
+          "explain_execution_ms": [
+            171.869,
+            170.599,
+            186.846
+          ],
+          "plan_nodes": [
+            "Gather Merge",
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "root_shared_hits": [
+            16292,
+            16292,
+            16287
+          ],
+          "root_shared_reads": [
+            8187,
+            8187,
+            8192
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.48582474666666664,
+          "p50_ms": 0.459736,
+          "p95_ms": 0.734273,
+          "round_means_ms": [
+            0.49865348999999987,
+            0.48434701999999985,
+            0.47447372999999987
+          ],
+          "round_p95_ms": [
+            0.848989,
+            0.709616,
+            0.687074
+          ],
+          "explain_execution_ms": [
+            0.047,
+            0.076,
+            0.059
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            8,
+            8,
+            8
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        20.153846,
+        21.028841,
+        26.092326
+      ],
+      "offset_over_keyset_mean_ratio": 328.06702701654615
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "hot",
+      "channel_id": 1,
+      "channel_messages": 277877,
+      "depth_rows_skipped": 250050,
+      "page_number": 5002,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 156.67517543666668,
+          "p50_ms": 154.345665,
+          "p95_ms": 178.304018,
+          "round_means_ms": [
+            153.79664502999998,
+            158.98878274000003,
+            157.24009853999988
+          ],
+          "round_p95_ms": [
+            176.267746,
+            188.129895,
+            173.082836
+          ],
+          "explain_execution_ms": [
+            185.147,
+            185.902,
+            193.173
+          ],
+          "plan_nodes": [
+            "Gather Merge",
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "root_shared_hits": [
+            16291,
+            16286,
+            16293
+          ],
+          "root_shared_reads": [
+            8188,
+            8193,
+            8186
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.46584793333333335,
+          "p50_ms": 0.432855,
+          "p95_ms": 0.672347,
+          "round_means_ms": [
+            0.46878196999999977,
+            0.44838778000000007,
+            0.48037405
+          ],
+          "round_p95_ms": [
+            0.659422,
+            0.712652,
+            0.671916
+          ],
+          "explain_execution_ms": [
+            0.051,
+            0.056,
+            0.056
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            10,
+            10,
+            10
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        20.054319,
+        22.381237,
+        24.704841
+      ],
+      "offset_over_keyset_mean_ratio": 336.3225727236599
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "hot",
+      "channel_id": 1,
+      "channel_messages": 277877,
+      "depth_rows_skipped": 277800,
+      "page_number": 5557,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 158.64931457,
+          "p50_ms": 156.598668,
+          "p95_ms": 187.605278,
+          "round_means_ms": [
+            156.15327849,
+            160.48627078999996,
+            159.30839442999994
+          ],
+          "round_p95_ms": [
+            169.786365,
+            193.617412,
+            181.201012
+          ],
+          "explain_execution_ms": [
+            185.793,
+            205.772,
+            185.517
+          ],
+          "plan_nodes": [
+            "Gather Merge",
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "root_shared_hits": [
+            16268,
+            14013,
+            16267
+          ],
+          "root_shared_reads": [
+            8211,
+            10466,
+            8212
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.4628490633333333,
+          "p50_ms": 0.444618,
+          "p95_ms": 0.677526,
+          "round_means_ms": [
+            0.45805326999999996,
+            0.46830594999999997,
+            0.4621879699999997
+          ],
+          "round_p95_ms": [
+            0.637882,
+            0.677526,
+            0.683597
+          ],
+          "explain_execution_ms": [
+            0.051,
+            0.058,
+            0.048
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            8,
+            8,
+            8
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        23.865225,
+        24.569139,
+        26.20647
+      ],
+      "offset_over_keyset_mean_ratio": 342.76684806801563
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "median",
+      "channel_id": 51,
+      "channel_messages": 2509,
+      "depth_rows_skipped": 0,
+      "page_number": 1,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.23190716,
+          "p50_ms": 0.225425,
+          "p95_ms": 0.388041,
+          "round_means_ms": [
+            0.25874941,
+            0.2420722099999999,
+            0.19489985999999995
+          ],
+          "round_p95_ms": [
+            0.432234,
+            0.3344,
+            0.258547
+          ],
+          "explain_execution_ms": [
+            0.03,
+            0.031,
+            0.033
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            53,
+            53,
+            53
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.23635536333333335,
+          "p50_ms": 0.223401,
+          "p95_ms": 0.389574,
+          "round_means_ms": [
+            0.26996277999999985,
+            0.2426393300000001,
+            0.19646398000000004
+          ],
+          "round_p95_ms": [
+            0.419229,
+            0.336684,
+            0.252536
+          ],
+          "explain_execution_ms": [
+            0.027,
+            0.029,
+            0.026
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            53,
+            53,
+            53
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0,
+        0,
+        0
+      ],
+      "offset_over_keyset_mean_ratio": 0.9811800194816819
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "median",
+      "channel_id": 51,
+      "channel_messages": 2509,
+      "depth_rows_skipped": 50,
+      "page_number": 2,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.23174307,
+          "p50_ms": 0.219473,
+          "p95_ms": 0.41415,
+          "round_means_ms": [
+            0.25541259000000005,
+            0.19757960999999988,
+            0.24223700999999995
+          ],
+          "round_p95_ms": [
+            0.375687,
+            0.302159,
+            0.488601
+          ],
+          "explain_execution_ms": [
+            0.047,
+            0.054,
+            0.041
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            102,
+            102,
+            102
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.23971634333333333,
+          "p50_ms": 0.224253,
+          "p95_ms": 0.411475,
+          "round_means_ms": [
+            0.2638487300000001,
+            0.2057277800000001,
+            0.2495725200000001
+          ],
+          "round_p95_ms": [
+            0.396957,
+            0.314873,
+            0.497888
+          ],
+          "explain_execution_ms": [
+            0.038,
+            0.038,
+            0.032
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            52,
+            52,
+            52
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0.244771,
+        0.238268,
+        0.271401
+      ],
+      "offset_over_keyset_mean_ratio": 0.9667387161740314
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "median",
+      "channel_id": 51,
+      "channel_messages": 2509,
+      "depth_rows_skipped": 500,
+      "page_number": 11,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.40651755666666667,
+          "p50_ms": 0.3662,
+          "p95_ms": 0.768437,
+          "round_means_ms": [
+            0.34357634,
+            0.39049278,
+            0.4854835499999997
+          ],
+          "round_p95_ms": [
+            0.506224,
+            0.739032,
+            0.834222
+          ],
+          "explain_execution_ms": [
+            0.224,
+            0.236,
+            0.239
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            541,
+            541,
+            541
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.23835414,
+          "p50_ms": 0.2231,
+          "p95_ms": 0.397208,
+          "round_means_ms": [
+            0.19102827000000006,
+            0.23816799,
+            0.28586616
+          ],
+          "round_p95_ms": [
+            0.268496,
+            0.356352,
+            0.472611
+          ],
+          "explain_execution_ms": [
+            0.031,
+            0.033,
+            0.032
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            52,
+            52,
+            52
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0.155773,
+        0.257916,
+        0.314803
+      ],
+      "offset_over_keyset_mean_ratio": 1.7055191769132547
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "median",
+      "channel_id": 51,
+      "channel_messages": 2509,
+      "depth_rows_skipped": 1250,
+      "page_number": 26,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.8115416133333333,
+          "p50_ms": 0.717882,
+          "p95_ms": 1.355574,
+          "round_means_ms": [
+            0.7821853300000002,
+            0.6590782600000001,
+            0.9933612499999996
+          ],
+          "round_p95_ms": [
+            1.333251,
+            1.116924,
+            1.562293
+          ],
+          "explain_execution_ms": [
+            0.529,
+            0.563,
+            0.646
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            1261,
+            1261,
+            1261
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.27474527666666665,
+          "p50_ms": 0.268656,
+          "p95_ms": 0.412777,
+          "round_means_ms": [
+            0.26737182000000004,
+            0.23731067999999989,
+            0.3195533299999999
+          ],
+          "round_p95_ms": [
+            0.44065,
+            0.371329,
+            0.416775
+          ],
+          "explain_execution_ms": [
+            0.049,
+            0.033,
+            0.045
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            49,
+            49,
+            49
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0.243199,
+        0.294655,
+        0.392399
+      ],
+      "offset_over_keyset_mean_ratio": 2.9537964152808063
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "median",
+      "channel_id": 51,
+      "channel_messages": 2509,
+      "depth_rows_skipped": 2250,
+      "page_number": 46,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 2.978253436666667,
+          "p50_ms": 2.970716,
+          "p95_ms": 3.703727,
+          "round_means_ms": [
+            3.1268307699999993,
+            2.56558358,
+            3.2423459600000006
+          ],
+          "round_p95_ms": [
+            3.538906,
+            3.220696,
+            4.60674
+          ],
+          "explain_execution_ms": [
+            2.817,
+            2.367,
+            3.289
+          ],
+          "plan_nodes": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan [experiment_history_idx]",
+            "Limit",
+            "Sort"
+          ],
+          "root_shared_hits": [
+            2426,
+            2426,
+            2426
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.39137962,
+          "p50_ms": 0.375578,
+          "p95_ms": 0.58397,
+          "round_means_ms": [
+            0.39552504000000005,
+            0.3574629099999999,
+            0.42115091000000016
+          ],
+          "round_p95_ms": [
+            0.595782,
+            0.528194,
+            0.609348
+          ],
+          "explain_execution_ms": [
+            0.064,
+            0.058,
+            0.08
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            53,
+            53,
+            53
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0.313651,
+        0.38747,
+        0.456731
+      ],
+      "offset_over_keyset_mean_ratio": 7.609628310913754
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "median",
+      "channel_id": 51,
+      "channel_messages": 2509,
+      "depth_rows_skipped": 2450,
+      "page_number": 50,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 2.9817606866666666,
+          "p50_ms": 2.9253,
+          "p95_ms": 3.60968,
+          "round_means_ms": [
+            3.1442615899999997,
+            2.7435467800000004,
+            3.057473689999999
+          ],
+          "round_p95_ms": [
+            3.671315,
+            3.303874,
+            3.575176
+          ],
+          "explain_execution_ms": [
+            2.918,
+            2.905,
+            2.7
+          ],
+          "plan_nodes": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan [experiment_history_idx]",
+            "Limit",
+            "Sort"
+          ],
+          "root_shared_hits": [
+            2426,
+            2426,
+            2426
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.40601513666666667,
+          "p50_ms": 0.396157,
+          "p95_ms": 0.568511,
+          "round_means_ms": [
+            0.4274976499999999,
+            0.36161688000000014,
+            0.42893088
+          ],
+          "round_p95_ms": [
+            0.555957,
+            0.552711,
+            0.580855
+          ],
+          "explain_execution_ms": [
+            0.057,
+            0.073,
+            0.067
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            50,
+            50,
+            50
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0.36104,
+        0.401366,
+        0.459505
+      ],
+      "offset_over_keyset_mean_ratio": 7.343964343661046
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "quiet",
+      "channel_id": 99,
+      "channel_messages": 1045,
+      "depth_rows_skipped": 0,
+      "page_number": 1,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.20668062666666667,
+          "p50_ms": 0.195909,
+          "p95_ms": 0.286089,
+          "round_means_ms": [
+            0.23139585999999998,
+            0.18796084000000005,
+            0.20068517999999996
+          ],
+          "round_p95_ms": [
+            0.298382,
+            0.246915,
+            0.305916
+          ],
+          "explain_execution_ms": [
+            0.033,
+            0.032,
+            0.03
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            53,
+            53,
+            53
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.20790984,
+          "p50_ms": 0.193615,
+          "p95_ms": 0.312869,
+          "round_means_ms": [
+            0.2334378199999999,
+            0.18967582,
+            0.20061588000000005
+          ],
+          "round_p95_ms": [
+            0.324912,
+            0.243829,
+            0.323219
+          ],
+          "explain_execution_ms": [
+            0.031,
+            0.037,
+            0.031
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            53,
+            53,
+            53
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0,
+        0,
+        0
+      ],
+      "offset_over_keyset_mean_ratio": 0.9940877577832135
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "quiet",
+      "channel_id": 99,
+      "channel_messages": 1045,
+      "depth_rows_skipped": 50,
+      "page_number": 2,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.22079228,
+          "p50_ms": 0.202892,
+          "p95_ms": 0.350721,
+          "round_means_ms": [
+            0.21142238,
+            0.2683794199999999,
+            0.18257503999999997
+          ],
+          "round_p95_ms": [
+            0.283204,
+            0.409271,
+            0.211349
+          ],
+          "explain_execution_ms": [
+            0.045,
+            0.05,
+            0.04
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            102,
+            102,
+            102
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.22881598,
+          "p50_ms": 0.206108,
+          "p95_ms": 0.38213,
+          "round_means_ms": [
+            0.21879214000000008,
+            0.28817760000000003,
+            0.1794782
+          ],
+          "round_p95_ms": [
+            0.284616,
+            0.505632,
+            0.199786
+          ],
+          "explain_execution_ms": [
+            0.032,
+            0.035,
+            0.027
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            52,
+            52,
+            52
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0.147027,
+        0.182193,
+        0.263997
+      ],
+      "offset_over_keyset_mean_ratio": 0.9649338302333604
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "quiet",
+      "channel_id": 99,
+      "channel_messages": 1045,
+      "depth_rows_skipped": 500,
+      "page_number": 11,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.4248506066666667,
+          "p50_ms": 0.358334,
+          "p95_ms": 0.772865,
+          "round_means_ms": [
+            0.4330767700000001,
+            0.38801072000000014,
+            0.45346433
+          ],
+          "round_p95_ms": [
+            0.888083,
+            0.69541,
+            0.775511
+          ],
+          "explain_execution_ms": [
+            0.227,
+            0.208,
+            0.24
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            542,
+            542,
+            542
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.23307215333333334,
+          "p50_ms": 0.213042,
+          "p95_ms": 0.399403,
+          "round_means_ms": [
+            0.22794561000000013,
+            0.23717200999999988,
+            0.23409884000000003
+          ],
+          "round_p95_ms": [
+            0.494892,
+            0.372672,
+            0.365819
+          ],
+          "explain_execution_ms": [
+            0.033,
+            0.033,
+            0.035
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            53,
+            53,
+            53
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0.16478,
+        0.245272,
+        0.290558
+      ],
+      "offset_over_keyset_mean_ratio": 1.8228286845535644
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "quiet",
+      "channel_id": 99,
+      "channel_messages": 1045,
+      "depth_rows_skipped": 900,
+      "page_number": 19,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.6170647966666667,
+          "p50_ms": 0.550226,
+          "p95_ms": 1.078131,
+          "round_means_ms": [
+            0.7444416100000004,
+            0.46333120000000005,
+            0.6434215799999999
+          ],
+          "round_p95_ms": [
+            1.181095,
+            0.528786,
+            0.959968
+          ],
+          "explain_execution_ms": [
+            0.415,
+            0.401,
+            0.436
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            932,
+            932,
+            932
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.24029022333333333,
+          "p50_ms": 0.225285,
+          "p95_ms": 0.372472,
+          "round_means_ms": [
+            0.26880193999999996,
+            0.21253069000000002,
+            0.23953803999999998
+          ],
+          "round_p95_ms": [
+            0.427325,
+            0.283925,
+            0.347545
+          ],
+          "explain_execution_ms": [
+            0.03,
+            0.033,
+            0.036
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            51,
+            51,
+            51
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0.191981,
+        0.250412,
+        0.315084
+      ],
+      "offset_over_keyset_mean_ratio": 2.567997932278199
+    },
+    {
+      "dataset": "messaging_bench_1m",
+      "messages": 1000000,
+      "role": "quiet",
+      "channel_id": 99,
+      "channel_messages": 1045,
+      "depth_rows_skipped": 950,
+      "page_number": 20,
+      "methods": {
+        "offset": {
+          "count": 300,
+          "mean_ms": 0.62447311,
+          "p50_ms": 0.5681,
+          "p95_ms": 1.034329,
+          "round_means_ms": [
+            0.6386033699999999,
+            0.5444647999999999,
+            0.6903511600000001
+          ],
+          "round_p95_ms": [
+            1.022176,
+            0.861954,
+            1.124779
+          ],
+          "explain_execution_ms": [
+            0.45,
+            0.454,
+            0.55
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            982,
+            982,
+            982
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        },
+        "keyset": {
+          "count": 300,
+          "mean_ms": 0.24974618666666668,
+          "p50_ms": 0.232698,
+          "p95_ms": 0.366941,
+          "round_means_ms": [
+            0.23268343000000014,
+            0.25795777000000014,
+            0.2585973599999999
+          ],
+          "round_p95_ms": [
+            0.317909,
+            0.36103,
+            0.434569
+          ],
+          "explain_execution_ms": [
+            0.035,
+            0.036,
+            0.042
+          ],
+          "plan_nodes": [
+            "Index Scan [experiment_history_idx]",
+            "Limit"
+          ],
+          "root_shared_hits": [
+            53,
+            53,
+            53
+          ],
+          "root_shared_reads": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cursor_lookup_ms_by_round_excluded": [
+        0.199466,
+        0.27038,
+        0.340812
+      ],
+      "offset_over_keyset_mean_ratio": 2.5004310109186054
+    }
+  ]
+}
